@@ -1,0 +1,61 @@
+<svg role="img" viewBox="0 0 920 320" style="width:100%;max-width:920px;display:block;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;" xmlns="http://www.w3.org/2000/svg"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <title>GraphRAG Architecture: Entity/Edge Graph Traversal + Community Summaries + Vector Hybrid</title>
+      <defs>
+        <marker id="p7-arr-13" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <!-- Left: Knowledge Graph Multi-Hop -->
+      <rect x="16" y="16" width="440" height="288" rx="8" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="236" y="38" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">MULTI-HOP KNOWLEDGE GRAPH TRAVERSAL (LOCAL SEARCH)</text>
+
+      <!-- Nodes -->
+      <circle cx="95" cy="115" r="36" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="95" y="112" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">RFC-402</text>
+      <text x="95" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">(Doc #12)</text>
+
+      <circle cx="245" cy="115" r="38" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="245" y="112" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">lib-auth-v1</text>
+      <text x="245" y="126" text-anchor="middle" fill="var(--muted)" font-size="9.5">(Package)</text>
+
+      <circle cx="385" cy="80" r="36" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="385" y="77" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">Checkout-API</text>
+      <text x="385" y="91" text-anchor="middle" fill="var(--muted)" font-size="9.5">(Tier-0 Svc)</text>
+
+      <circle cx="385" cy="165" r="36" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="385" y="162" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="700">Billing-Worker</text>
+      <text x="385" y="176" text-anchor="middle" fill="var(--muted)" font-size="9.5">(Tier-1 Svc)</text>
+
+      <g stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#p7-arr-13)">
+        <path d="M131,115 L203,115"/>
+        <path d="M281,102 L346,86"/>
+        <path d="M281,128 L346,154"/>
+      </g>
+      <text x="167" y="106" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">DEPRECATES</text>
+      <text x="312" y="82" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">USED_BY</text>
+      <text x="312" y="156" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="9.5">USED_BY</text>
+
+      <rect x="30" y="216" width="412" height="72" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="42" y="236" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Why Vector Search Alone Fails Here:</text>
+      <text x="42" y="254" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10.5">Chunk #89 ("Checkout-API depends on lib-auth-v1") never mentions</text>
+      <text x="42" y="270" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10.5">"RFC-402" or "deprecated"! 2-hop graph edge traversal connects them.</text>
+
+      <!-- Right: Hybrid Graph + Vector Pipeline -->
+      <rect x="476" y="16" width="428" height="288" rx="8" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="690" y="38" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">GRAPHRAG DUAL RETRIEVAL MODES</text>
+
+      <rect x="492" y="54" width="396" height="106" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="506" y="76" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">Mode A: Entity-Anchored Local Hybrid Search</text>
+      <text x="506" y="96" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">1. Link query entities → Graph Nodes (Vector + Exact)</text>
+      <text x="506" y="114" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">2. Traverse 1..2 hops (filtered by tenant_id &amp; ACL!)</text>
+      <text x="506" y="132" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">3. Fetch provenance chunk_ids attached to edges</text>
+      <text x="506" y="148" fill="var(--muted)" font-size="10">4. Combine subgraph triples + vector chunks in prompt</text>
+
+      <rect x="492" y="174" width="396" height="114" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="506" y="196" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">Mode B: Hierarchical Community Summaries (Global)</text>
+      <text x="506" y="216" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">1. Leiden clustering groups dense entity communities</text>
+      <text x="506" y="234" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">2. Pre-summarize each community at index time</text>
+      <text x="506" y="252" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">3. Map-Reduce over community reports for global Qs</text>
+      <text x="506" y="270" fill="var(--muted)" font-size="10">⚠️ High LLM indexing cost ($); use only when global</text>
+      <text x="506" y="282" fill="var(--muted)" font-size="10">   thematic sensemaking is a core requirement.</text>
+    </svg>

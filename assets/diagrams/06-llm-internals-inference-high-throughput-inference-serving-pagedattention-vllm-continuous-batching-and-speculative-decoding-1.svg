@@ -1,0 +1,79 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Static vs Continuous In-Flight Batching and PagedAttention KV Block Table"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-21" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      
+      <!-- Left: Static vs Continuous Batching -->
+      <text x="18" y="25" fill="var(--ink)" font-family="sans-serif" font-size="12.5" font-weight="700">1. Static Batching vs Iteration-Level Continuous Batching</text>
+      
+      <rect x="18" y="36" width="378" height="106" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="28" y="54" fill="var(--muted)" font-family="sans-serif" font-size="10.5" font-weight="700">❌ Static Batching (Waits for slowest request in batch)</text>
+      <text x="28" y="74" fill="var(--ink)" font-family="monospace" font-size="10">Req 1:</text>
+      <rect x="72" y="63" width="90" height="15" rx="2" fill="var(--accent)"/>
+      <rect x="164" y="63" width="215" height="15" rx="2" fill="var(--paper)" stroke="var(--line)" stroke-dasharray="3 2"/>
+      <text x="210" y="74" fill="var(--muted)" font-family="monospace" font-size="9.5">IDLE GPU BUBBLE (Padding)</text>
+
+      <text x="28" y="96" fill="var(--ink)" font-family="monospace" font-size="10">Req 2:</text>
+      <rect x="72" y="85" width="307" height="15" rx="2" fill="var(--accent)"/>
+      <text x="28" y="118" fill="var(--ink)" font-family="monospace" font-size="10">Req 3:</text>
+      <rect x="72" y="107" width="140" height="15" rx="2" fill="var(--accent)"/>
+      <rect x="214" y="107" width="165" height="15" rx="2" fill="var(--paper)" stroke="var(--line)" stroke-dasharray="3 2"/>
+      <text x="242" y="118" fill="var(--muted)" font-family="monospace" font-size="9.5">IDLE GPU BUBBLE</text>
+      <text x="28" y="136" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Queue blocked until Req 2 hits EOS at step T_max.</text>
+
+      <rect x="18" y="150" width="378" height="122" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="28" y="168" fill="var(--accent)" font-family="sans-serif" font-size="10.5" font-weight="700">✅ Continuous In-Flight Batching (vLLM / TGI / TRT-LLM)</text>
+      <text x="28" y="188" fill="var(--ink)" font-family="monospace" font-size="10">Lane 1:</text>
+      <rect x="76" y="177" width="90" height="15" rx="2" fill="var(--accent)"/>
+      <rect x="170" y="177" width="125" height="15" rx="2" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="178" y="188" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Req 4 Injected @ EOS!</text>
+      <rect x="299" y="177" width="80" height="15" rx="2" fill="var(--accent)"/>
+
+      <text x="28" y="210" fill="var(--ink)" font-family="monospace" font-size="10">Lane 2:</text>
+      <rect x="76" y="199" width="303" height="15" rx="2" fill="var(--accent)"/>
+
+      <text x="28" y="232" fill="var(--ink)" font-family="monospace" font-size="10">Lane 3:</text>
+      <rect x="76" y="221" width="140" height="15" rx="2" fill="var(--accent)"/>
+      <rect x="220" y="221" width="159" height="15" rx="2" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="232" y="232" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Req 5 Injected @ EOS!</text>
+      <text x="28" y="256" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Result: 3x–10x higher tokens/sec throughput at saturation!</text>
+
+      <!-- Vertical Divider -->
+      <line x1="408" y1="20" x2="408" y2="272" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Right: PagedAttention & Speculative Decoding -->
+      <text x="422" y="25" fill="var(--ink)" font-family="sans-serif" font-size="12.5" font-weight="700">2. PagedAttention KV Block Table (&lt;4% Waste)</text>
+      <rect x="422" y="36" width="380" height="130" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="432" y="54" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">Logical Blocks → Physical Non-Contiguous HBM Pages</text>
+      
+      <rect x="432" y="64" width="135" height="42" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="440" y="80" fill="var(--ink)" font-family="monospace" font-size="9.5" font-weight="700">Req A Logical KV</text>
+      <text x="440" y="96" fill="var(--muted)" font-family="monospace" font-size="9">[Blk0: Sys] [Blk1: A]</text>
+
+      <rect x="432" y="114" width="135" height="42" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="440" y="130" fill="var(--ink)" font-family="monospace" font-size="9.5" font-weight="700">Req B Logical KV</text>
+      <text x="440" y="146" fill="var(--muted)" font-family="monospace" font-size="9">[Blk0: Sys] [Blk1: B]</text>
+
+      <line x1="567" y1="82" x2="618" y2="76" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#p6-arr-21)"/>
+      <line x1="567" y1="132" x2="618" y2="76" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#p6-arr-21)"/>
+      <line x1="567" y1="92" x2="618" y2="112" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#p6-arr-21)"/>
+      <line x1="567" y1="142" x2="618" y2="144" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#p6-arr-21)"/>
+
+      <rect x="622" y="60" width="168" height="26" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="630" y="77" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Phys Page #7 (Shared Sys!)</text>
+      <rect x="622" y="96" width="168" height="26" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="630" y="113" fill="var(--ink)" font-family="monospace" font-size="9.5">Phys Page #2 (Req A Toks)</text>
+      <rect x="622" y="132" width="168" height="26" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="630" y="149" fill="var(--ink)" font-family="monospace" font-size="9.5">Phys Page #19 (Req B Toks)</text>
+
+      <!-- Bottom Right: Speculative Decoding -->
+      <text x="422" y="186" fill="var(--ink)" font-family="sans-serif" font-size="12.5" font-weight="700">3. Speculative Decoding (Draft-then-Verify)</text>
+      <rect x="422" y="194" width="380" height="78" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="432" y="213" fill="var(--ink)" font-family="monospace" font-size="10">1. Draft (1B/EAGLE) proposes K=5 tokens fast: [t1, t2, t3, t4, t5]</text>
+      <text x="432" y="232" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">2. Target (70B) verifies ALL 5 in 1 parallel forward pass!</text>
+      <text x="432" y="251" fill="var(--ink)" font-family="sans-serif" font-size="10">3. Accepts [t1, t2, t3, t4] + 1 bonus token → 2x–3x lower TPOT</text>
+      <text x="432" y="266" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Mathematically lossless: output matches exact 70B distribution!</text>
+    </svg>

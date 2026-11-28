@@ -1,0 +1,54 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Asyncio event loop TaskGroup structured concurrency cancellation and contextvars propagation"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="arr-p1-11" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Left: ContextVar & Semaphore Gate -->
+      <rect x="20" y="24" width="220" height="232" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="34" y="48" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">1. Request Context &amp; Gate</text>
+      <rect x="34" y="64" width="192" height="72" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="44" y="84" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">contextvars.ContextVar</text>
+      <text x="44" y="104" fill="var(--accent)" font-family="monospace" font-size="11">tenant_id = "org_42"</text>
+      <text x="44" y="122" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Copied to child tasks automatically</text>
+
+      <rect x="34" y="152" width="192" height="86" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="44" y="172" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">asyncio.Semaphore(10)</text>
+      <text x="44" y="192" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11">Caps in-flight LLM/DB calls</text>
+      <text x="44" y="210" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Prevents 429 &amp; pool exhaustion</text>
+
+      <!-- Middle: TaskGroup Scope -->
+      <rect x="272" y="24" width="300" height="232" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="288" y="48" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">2. `async with asyncio.TaskGroup() as tg:`</text>
+
+      <rect x="288" y="64" width="268" height="48" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="300" y="84" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Task 1 (Vector Search)</text>
+      <text x="300" y="102" fill="var(--muted)" font-family="monospace" font-size="10">awaiting socket -&gt; CancelledError injected!</text>
+
+      <rect x="288" y="124" width="268" height="52" fill="var(--code)" stroke="var(--accent)" stroke-width="2" rx="6" />
+      <text x="300" y="144" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">Task 2 (Reranker API) 💥 Raises Timeout</text>
+      <text x="300" y="164" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">Triggers immediate sibling cancellation</text>
+
+      <rect x="288" y="188" width="268" height="48" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="300" y="208" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Task 3 (BM25 Lexical)</text>
+      <text x="300" y="226" fill="var(--muted)" font-family="monospace" font-size="10">try..finally releases conn cleanly</text>
+
+      <!-- Right: ExceptionGroup & Loop Health -->
+      <rect x="604" y="24" width="196" height="232" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="618" y="48" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">3. Exit Guarantees</text>
+
+      <rect x="618" y="64" width="168" height="82" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="628" y="84" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">except* TimeoutError:</text>
+      <text x="628" y="104" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11">Zero orphan tasks left</text>
+      <text x="628" y="122" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">All sockets closed before exit</text>
+
+      <rect x="618" y="160" width="168" height="80" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="628" y="180" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">asyncio.to_thread()</text>
+      <text x="628" y="200" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11">Offloads sync CPU/IO</text>
+      <text x="628" y="218" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Keeps loop lag &lt; 5ms</text>
+
+      <path d="M 240 140 L 268 140" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-11)" />
+      <path d="M 572 140 L 600 140" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-11)" />
+    </svg>

@@ -1,0 +1,39 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Composite B-Tree left-prefix and equality-before-range rule alongside GIN and HNSW vector index internals"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Left: B-Tree Composite Key Rule -->
+      <rect x="18" y="20" width="440" height="240" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="32" y="44" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">1. Composite B-Tree: `INDEX (tenant_id, status, created_at)`</text>
+      
+      <rect x="32" y="58" width="412" height="54" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="44" y="78" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">✅ WHERE tenant_id = 't1' AND status = 'ok' AND created_at &gt; '2026-01'</text>
+      <text x="44" y="98" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11">Equality on col 1 &amp; 2 narrows to contiguous leaf slice sorted by col 3!</text>
+
+      <rect x="32" y="122" width="412" height="58" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="44" y="142" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">⚠️ WHERE tenant_id = 't1' AND created_at &gt; '2026-01' AND status = 'ok'</text>
+      <text x="44" y="162" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Range/Skip Trap: If index was (tenant_id, created_at, status), range on</text>
+      <text x="44" y="175" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">created_at breaks sort order for status! Put Equality BEFORE Range.</text>
+
+      <rect x="32" y="190" width="412" height="54" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="44" y="210" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">❌ WHERE status = 'ok'  (Missing leading `tenant_id`)</text>
+      <text x="44" y="230" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Violates Left-Prefix Rule -&gt; Falls back to slow Seq Scan!</text>
+
+      <!-- Right: GIN & HNSW for AI Workloads -->
+      <rect x="476" y="20" width="326" height="240" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="490" y="44" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">2. AI &amp; Hybrid Search Index Types</text>
+
+      <rect x="490" y="58" width="298" height="60" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="500" y="76" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Covering B-Tree (`INCLUDE`) + Partial</text>
+      <text x="500" y="94" fill="var(--muted)" font-family="monospace" font-size="10">INCLUDE (title) WHERE deleted_at IS NULL</text>
+      <text x="500" y="110" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">Index-Only Scan (0 heap fetches) &amp; tiny footprint</text>
+
+      <rect x="490" y="126" width="298" height="56" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="500" y="144" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">GIN (Generalized Inverted Index)</text>
+      <text x="500" y="160" fill="var(--muted)" font-family="monospace" font-size="10">"rag" ─► [TID 1,4] | {"tier":"pro"} ─► [TID 4]</text>
+      <text x="500" y="174" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">Use for JSONB `@&gt;` containment &amp; FTS `@@`</text>
+
+      <rect x="490" y="190" width="298" height="56" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="500" y="208" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">pgvector HNSW (Multi-Layer Graph)</text>
+      <text x="500" y="224" fill="var(--ink)" font-family="monospace" font-size="10">Layer 2 (coarse) -&gt; Layer 0 (dense ANN)</text>
+      <text x="500" y="238" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">pgvector 0.8+ Iterative Scan fixes filtered recall!</text>
+    </svg>

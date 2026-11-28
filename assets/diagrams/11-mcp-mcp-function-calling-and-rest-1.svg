@@ -1,0 +1,38 @@
+<svg viewBox="0 0 860 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-End Layering: LLM Function Calling to MCP to REST"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="217" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="28" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">END-TO-END REQUEST LAYERING: FUNCTION CALLING ↔ MCP ↔ DOWNSTREAM REST/SQL</text>
+
+      <rect x="18" y="58" width="160" height="115" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="98" y="84" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">1. LLM Provider API</text>
+      <text x="98" y="104" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Model emits structured</text>
+      <text x="98" y="120" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">Function Call</text>
+      <text x="98" y="140" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">(No network access!)</text>
+
+      <path d="M178 102 L248 102 M248 130 L178 130" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="213" y="94" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">tool_call</text>
+      <text x="213" y="145" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">tool_result</text>
+
+      <rect x="250" y="58" width="180" height="115" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="340" y="84" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">2. Host + MCP Client</text>
+      <text x="340" y="104" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Validates policy/HITL</text>
+      <text x="340" y="120" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Maps tool name →</text>
+      <text x="340" y="136" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">MCP JSON-RPC 2.0</text>
+
+      <path d="M430 102 L505 102 M505 130 L430 130" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="467" y="94" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">tools/call</text>
+      <text x="467" y="145" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">MCP Result</text>
+
+      <rect x="507" y="58" width="160" height="115" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="587" y="84" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">3. MCP Server</text>
+      <text x="587" y="104" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Domain adapter</text>
+      <text x="587" y="120" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Auth scope check</text>
+      <text x="587" y="136" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">Calls REST / SQL</text>
+
+      <path d="M667 115 L722 115" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="694" y="105" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">HTTPS/gRPC</text>
+
+      <rect x="724" y="58" width="116" height="115" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+      <text x="782" y="94" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">4. REST API /</text>
+      <text x="782" y="112" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Database</text>
+      <text x="782" y="134" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">System of Record</text>
+    </svg>

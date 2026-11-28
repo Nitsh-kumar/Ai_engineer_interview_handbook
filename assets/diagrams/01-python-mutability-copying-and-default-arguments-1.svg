@@ -1,0 +1,51 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shallow copy shared inner references versus deep copy and mutable default argument trap"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="arr-p1-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Panel 1: Shallow Copy Trap -->
+      <rect x="20" y="20" width="380" height="240" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="36" y="44" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">1. Shallow Copy: New Outer, Shared Inner</text>
+      
+      <rect x="36" y="60" width="130" height="58" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="46" y="80" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">orig_cfg (0x100)</text>
+      <text x="46" y="100" fill="var(--muted)" font-family="monospace" font-size="11">["msgs"] ─► 0x500</text>
+
+      <rect x="36" y="140" width="130" height="58" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="46" y="160" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">shallow (0x200)</text>
+      <text x="46" y="180" fill="var(--muted)" font-family="monospace" font-size="11">["msgs"] ─► 0x500</text>
+
+      <rect x="216" y="90" width="166" height="86" fill="var(--code)" stroke="var(--accent)" stroke-width="2" rx="6" />
+      <text x="226" y="112" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">Shared List @ 0x500</text>
+      <text x="226" y="132" fill="var(--ink)" font-family="monospace" font-size="11">[{"role": "system"},</text>
+      <text x="226" y="150" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700"> {"role": "user"}] ⚠️</text>
+      <text x="36" y="232" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">[[0]*3]*3 also aliases the same inner row 3x!</text>
+
+      <path d="M 166 90 L 212 115" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-2)" />
+      <path d="M 166 168 L 212 145" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-2)" />
+
+      <!-- Panel 2: Mutable Default Trap -->
+      <rect x="420" y="20" width="380" height="240" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="436" y="44" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">2. Mutable Default Argument Trap (`def` Time)</text>
+
+      <rect x="436" y="60" width="348" height="64" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="448" y="80" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Function Object: add_tool(name, tools=[])</text>
+      <text x="448" y="102" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">fn.__defaults__ = ( &lt;list @ 0x99a0&gt;, )  # Created at import!</text>
+
+      <rect x="436" y="144" width="164" height="94" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="446" y="164" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Request 1 (User A)</text>
+      <text x="446" y="184" fill="var(--ink)" font-family="monospace" font-size="11">add_tool("sql")</text>
+      <text x="446" y="204" fill="var(--muted)" font-family="monospace" font-size="10">0x99a0 -&gt; ["sql"]</text>
+
+      <rect x="620" y="144" width="164" height="94" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5" rx="6" />
+      <text x="630" y="164" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Request 2 (User B) ⚠️</text>
+      <text x="630" y="184" fill="var(--ink)" font-family="monospace" font-size="11">add_tool("web")</text>
+      <text x="630" y="204" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">0x99a0 -&gt; ["sql", "web"]</text>
+      <text x="630" y="222" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Cross-tenant leak!</text>
+
+      <path d="M 520 124 L 520 140" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-2)" />
+      <path d="M 700 124 L 700 140" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-2)" />
+    </svg>

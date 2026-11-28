@@ -1,0 +1,54 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cache-Aside pattern with Single-Flight stampede protection and write invalidation ordering"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="arr-p4-42" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Left: Single-Flight Stampede Protection -->
+      <rect x="18" y="20" width="460" height="240" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="32" y="44" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">1. Single-Flight Coalescing (Stops Thundering Herd)</text>
+
+      <rect x="32" y="64" width="126" height="172" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="42" y="86" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">200 Requests</text>
+      <text x="42" y="104" fill="var(--muted)" font-family="monospace" font-size="10">Hot key expires!</text>
+      <text x="42" y="128" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">Req #1 (Leader)</text>
+      <text x="42" y="152" fill="var(--muted)" font-family="monospace" font-size="10">Req #2..#200</text>
+      <text x="42" y="168" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">(Await In-Flight</text>
+      <text x="42" y="182" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Future/Lock)</text>
+
+      <rect x="188" y="64" width="136" height="172" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5" rx="6" />
+      <text x="198" y="86" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Single-Flight Gate</text>
+      <text x="198" y="108" fill="var(--ink)" font-family="monospace" font-size="10">1. Check Redis (Miss)</text>
+      <text x="198" y="128" fill="var(--ink)" font-family="monospace" font-size="10">2. Acquire Key Lock</text>
+      <text x="198" y="148" fill="var(--ink)" font-family="monospace" font-size="10">3. Double-Check Redis</text>
+      <text x="198" y="168" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">4. Only 1 Query Sent!</text>
+      <text x="198" y="190" fill="var(--muted)" font-family="monospace" font-size="9">5. SETEX + Jitter TTL</text>
+
+      <rect x="352" y="64" width="112" height="172" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="362" y="86" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Postgres / LLM</text>
+      <text x="362" y="114" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">1 Hit Total ✅</text>
+      <text x="362" y="136" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">(Instead of 200</text>
+      <text x="362" y="152" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">simultaneous</text>
+      <text x="362" y="168" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">expensive calls)</text>
+
+      <path d="M 158 130 L 184 130" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p4-42)" />
+      <path d="M 324 130 L 348 130" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p4-42)" />
+
+      <!-- Right: Cache Invalidation & Negative Caching -->
+      <rect x="494" y="20" width="308" height="240" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="508" y="44" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">2. Write Invalidation &amp; Penetration Defense</text>
+
+      <rect x="508" y="62" width="280" height="82" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="518" y="82" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Why `Commit DB -&gt; DEL Cache` Wins:</text>
+      <text x="518" y="100" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Overwriting cache on write risks A/B race condition</text>
+      <text x="518" y="116" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">leaving stale A in Redis forever. Deleting forces</text>
+      <text x="518" y="132" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">the next reader to pull fresh committed DB state.</text>
+
+      <rect x="508" y="156" width="280" height="88" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="518" y="176" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">3 Classic Cache Failure Modes:</text>
+      <text x="518" y="194" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">• Stampede (1 hot key expires) -&gt; Single-Flight Lock</text>
+      <text x="518" y="212" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">• Avalanche (Many keys expire) -&gt; TTL + Jitter</text>
+      <text x="518" y="230" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">• Penetration (Missing IDs) -&gt; Negative Cache `__NULL__`</text>
+    </svg>

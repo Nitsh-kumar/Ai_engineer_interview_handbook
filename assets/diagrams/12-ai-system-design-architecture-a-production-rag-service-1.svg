@@ -1,0 +1,65 @@
+<svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture A Production RAG Service Blueprint"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="872" height="332" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">ARCHITECTURE A — PRODUCTION RAG SERVICE BLUEPRINT</text>
+
+      <rect x="16" y="48" width="118" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="75" y="72" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">1. API Gateway</text>
+      <text x="75" y="88" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">JWT Auth + RBAC</text>
+      <text x="75" y="104" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">RPM/TPM Limiter</text>
+
+      <path d="M134 84 L164 84" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="166" y="48" width="136" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="234" y="70" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">2. Query Service</text>
+      <text x="234" y="86" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Scoped Cache Lookup</text>
+      <text x="234" y="102" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Coref Rewrite + Embed</text>
+
+      <path d="M302 72 L340 56 M302 96 L340 112" stroke="var(--accent)" stroke-width="1.8"/>
+
+      <rect x="342" y="36" width="156" height="44" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="420" y="55" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">3a. Dense HNSW Index</text>
+      <text x="420" y="70" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Pre-Filter: tenant + ACL</text>
+
+      <rect x="342" y="90" width="156" height="44" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="420" y="109" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">3b. BM25 Sparse Index</text>
+      <text x="420" y="124" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Pre-Filter: tenant + ACL</text>
+
+      <path d="M498 58 L532 84 M498 112 L532 84" stroke="var(--accent)" stroke-width="1.8"/>
+
+      <rect x="534" y="48" width="154" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="611" y="70" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">4. RRF + Reranker</text>
+      <text x="611" y="86" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">RRF Merge (k=60) + Dedup</text>
+      <text x="611" y="102" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Cross-Encoder (CB: 350ms)</text>
+
+      <path d="M688 84 L718 84" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="720" y="48" width="142" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="791" y="70" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">5. Context Builder</text>
+      <text x="791" y="86" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Fetch Parent Chunks</text>
+      <text x="791" y="102" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Token Budget + XML Tags</text>
+
+      <path d="M791 120 L791 168" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="690" y="170" width="172" height="76" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="776" y="194" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">6. LLM Gateway &amp; SSE</text>
+      <text x="776" y="210" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Primary + Fallback Model</text>
+      <text x="776" y="226" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Abstain if max_score &lt; τ</text>
+
+      <path d="M690 208 L636 208" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="476" y="170" width="160" height="76" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="556" y="194" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">7. Citation Verifier</text>
+      <text x="556" y="210" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Check [doc_id:chunk_id]</text>
+      <text x="556" y="226" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">exists in retrieved set</text>
+
+      <path d="M476 208 L420 208" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+      <rect x="220" y="170" width="200" height="76" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1.8"/>
+      <text x="320" y="194" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">8. Async Telemetry &amp; Eval</text>
+      <text x="320" y="210" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">OTel Spans + Token Ledger</text>
+      <text x="320" y="226" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">5% Sampled RAG Triad Judge</text>
+
+      <rect x="16" y="264" width="846" height="56" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="30" y="286" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">OFFLINE / NEAR-REAL-TIME INDEXING PIPELINE:</text>
+      <text x="30" y="306" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">Raw Blob Store (SHA-256) → Layout Parser (PDF/Tables) → Structure Chunker (Parent/Child) → Embed Batch (`embed_model_v2`) → Dual Upsert (Vector + BM25 + ACLs)</text>
+    </svg>

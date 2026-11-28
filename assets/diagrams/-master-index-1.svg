@@ -1,0 +1,64 @@
+<svg viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="End-to-end Applied AI Architecture Map"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="292" rx="10" fill="var(--code)" stroke="var(--line)"/>
+      <defs>
+        <marker id="m-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <!-- Row 1: Ingress & Core Backend -->
+      <rect x="24" y="24" width="180" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="114" y="48" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PARTS 1 &amp; 2 · INGRESS</text>
+      <text x="114" y="66" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Python Asyncio &amp; FastAPI</text>
+      <text x="114" y="83" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Auth · Pydantic v2 · SSE Stream</text>
+
+      <rect x="236" y="24" width="180" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="326" y="48" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PART 4 · FAST STATE</text>
+      <text x="326" y="66" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Redis Cache &amp; Limiter</text>
+      <text x="326" y="83" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">RPM/TPM Bucket · Single-Flight</text>
+
+      <rect x="448" y="24" width="180" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="538" y="48" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PART 8 &amp; 9 · CONTROL</text>
+      <text x="538" y="66" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Agents, LangGraph &amp; MCP</text>
+      <text x="538" y="83" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Bounded Loop · HITL · Tool Auth</text>
+
+      <rect x="660" y="24" width="176" height="72" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="748" y="48" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PART 6 · MODEL CORE</text>
+      <text x="748" y="66" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">LLM Serving &amp; Guardrails</text>
+      <text x="748" y="83" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">KV Cache · vLLM · LoRA · VLM</text>
+
+      <!-- Row 2: Data, RAG, Async Queues, Cloud -->
+      <rect x="24" y="136" width="180" height="76" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="114" y="160" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PART 5 · ASYNC JOBS</text>
+      <text x="114" y="178" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">Celery &amp; Outbox Workers</text>
+      <text x="114" y="196" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Late Ack · Idempotent Retries</text>
+
+      <rect x="236" y="136" width="180" height="76" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="326" y="160" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PART 3 · SYSTEM OF RECORD</text>
+      <text x="326" y="178" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">PostgreSQL &amp; pgvector</text>
+      <text x="326" y="196" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">MVCC · B-Tree/HNSW · RLS</text>
+
+      <rect x="448" y="136" width="180" height="76" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="538" y="160" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PART 7 · EVIDENCE ENGINE</text>
+      <text x="538" y="178" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">RAG 101 &amp; Hybrid Search</text>
+      <text x="538" y="196" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">BM25+RRF · Rerank · CRAG/Graph</text>
+
+      <rect x="660" y="136" width="176" height="76" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="748" y="160" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">PARTS 10–13 · PRODUCTION</text>
+      <text x="748" y="178" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="600">System Design &amp; Azure</text>
+      <text x="748" y="196" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">6 Blueprints · OTel · Live Coding</text>
+
+      <!-- Connectors -->
+      <path d="M204,60 L236,60" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+      <path d="M416,60 L448,60" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+      <path d="M628,60 L660,60" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+      <path d="M114,96 L114,136" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+      <path d="M204,174 L236,174" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+      <path d="M416,174 L448,174" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+      <path d="M538,136 L538,96" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#m-arrow)"/>
+
+      <!-- Bottom Banner -->
+      <rect x="24" y="232" width="812" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="430" y="259" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="600">
+        ⚡ Tip: Click "⚡ Cheatsheet" in the top bar anytime to switch between Full Textbook View and Visual Rapid-Scan Cheat Sheet View!
+      </text>
+    </svg>

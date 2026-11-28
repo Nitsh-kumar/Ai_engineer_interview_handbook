@@ -1,0 +1,45 @@
+<svg role="img" viewBox="0 0 920 330" style="width:100%;max-width:920px;display:block;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;" xmlns="http://www.w3.org/2000/svg"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <title>Two-Stage Bi-Encoder to Cross-Encoder Reranking Funnel and Query Transformation Patterns</title>
+      <defs>
+        <marker id="p7-arr-7" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <!-- Left: Two-Stage Funnel -->
+      <rect x="14" y="14" width="450" height="300" rx="8" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="239" y="36" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">TWO-STAGE RETRIEVAL &amp; RERANKING FUNNEL</text>
+
+      <polygon points="40,54 438,54 398,116 80,116" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="239" y="78" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Stage 0: Authorized Corpus (1,000,000 Chunks)</text>
+      <text x="239" y="98" text-anchor="middle" fill="var(--muted)" font-size="10.5">Pre-filtered by tenant_id + RBAC policy + effective date</text>
+
+      <polygon points="85,126 393,126 345,196 133,196" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="239" y="150" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Stage 1: Bi-Encoder + BM25 Hybrid (Top 50)</text>
+      <text x="239" y="168" text-anchor="middle" fill="var(--muted)" font-size="10.5">Fast independent vectors + lexical RRF (~15–30 ms)</text>
+      <text x="239" y="184" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">Goal: High Recall@50 (don't miss the needle)</text>
+
+      <polygon points="138,206 340,206 300,286 178,286" fill="var(--paper)" stroke="var(--accent)" stroke-width="2.2"/>
+      <text x="239" y="232" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="800">Stage 2: Cross-Encoder Reranker (Top 5)</text>
+      <text x="239" y="250" text-anchor="middle" fill="var(--ink)" font-size="10.5">Full joint self-attention on (Query, Passage) (~60–110 ms)</text>
+      <text x="239" y="268" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="700">Goal: High Precision@5 (promote exact exceptions)</text>
+
+      <!-- Right: 3 Query Transformations Overview -->
+      <rect x="480" y="14" width="426" height="300" rx="8" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="693" y="36" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">QUERY TRANSFORMATION PATTERNS (PRE-RETRIEVAL)</text>
+
+      <rect x="496" y="50" width="394" height="74" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="508" y="70" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">A. RAG Fusion (Multi-Query + RRF) — See §7.11</text>
+      <text x="508" y="88" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Query → LLM generates 3-4 sub-angles → Parallel Search</text>
+      <text x="508" y="106" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10.5">Fuses results via RRF. Fixes vague/underspecified user queries.</text>
+
+      <rect x="496" y="134" width="394" height="74" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="508" y="154" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">B. HyDE (Hypothetical Document Embeddings) — See §7.11</text>
+      <text x="508" y="172" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Query → LLM drafts fake answer → Embed fake answer → Search</text>
+      <text x="508" y="190" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10.5">Bridges question-to-document style gap (never cite fake doc!).</text>
+
+      <rect x="496" y="218" width="394" height="80" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="508" y="238" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">C. Conversational Condense &amp; Step-Back Prompting</text>
+      <text x="508" y="256" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">"Does it work on Linux?" → "Does Product A v9.0 support RHEL 9?"</text>
+      <text x="508" y="274" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10.5">Step-Back also retrieves high-level architecture principles</text>
+      <text x="508" y="289" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10.5">alongside the specific error code.</text>
+    </svg>

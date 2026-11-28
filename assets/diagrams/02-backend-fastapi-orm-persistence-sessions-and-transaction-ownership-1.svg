@@ -1,0 +1,36 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline comparing anti-pattern of holding a database transaction across a slow LLM call versus split short transactions"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Top: Anti-Pattern -->
+      <rect x="20" y="20" width="780" height="108" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5" rx="8" />
+      <text x="36" y="44" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">❌ Anti-Pattern: Single Session/Transaction Wrapped Around External LLM Call (8,010ms Pool Hold!)</text>
+      
+      <rect x="36" y="58" width="90" height="36" fill="var(--accent)" rx="4" />
+      <text x="44" y="80" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">BEGIN+SELECT</text>
+
+      <rect x="130" y="58" width="530" height="36" fill="var(--code)" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 3" rx="4" />
+      <text x="195" y="80" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">⚠️ await llm.generate() (8,000ms) — DB Connection Idle &amp; Locked!</text>
+
+      <rect x="664" y="58" width="120" height="36" fill="var(--accent)" rx="4" />
+      <text x="674" y="80" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">INSERT + COMMIT</text>
+
+      <text x="36" y="114" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Result: 20 concurrent users = 20/20 connections held = QueuePool limit overflow (500 TimeoutError for all other API routes!)</text>
+
+      <!-- Bottom: Production Split Pattern -->
+      <rect x="20" y="144" width="780" height="116" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="36" y="168" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">✅ Production Pattern: Split Read/Write Transactions — DB Connection Checked Out for 10ms Total</text>
+
+      <rect x="36" y="182" width="130" height="42" fill="var(--accent)" rx="4" />
+      <text x="46" y="200" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Tx 1: Read (5ms)</text>
+      <text x="46" y="216" fill="var(--paper)" font-family="monospace" font-size="9">Conn returned!</text>
+
+      <rect x="174" y="182" width="462" height="42" fill="var(--code)" stroke="var(--line)" rx="4" />
+      <text x="235" y="200" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">await llm.generate() (8,000ms) — ZERO DB Connections Held</text>
+      <text x="235" y="216" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Pool is 100% free to serve thousands of other requests during LLM wait</text>
+
+      <rect x="644" y="182" width="140" height="42" fill="var(--accent)" rx="4" />
+      <text x="654" y="200" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Tx 2: Write (5ms)</text>
+      <text x="654" y="216" fill="var(--paper)" font-family="monospace" font-size="9">INSERT + COMMIT</text>
+
+      <text x="36" y="244" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Throughput Gain: 8,010ms / 10ms = ~800x more concurrent requests supported by the exact same 20-connection DB pool!</text>
+    </svg>

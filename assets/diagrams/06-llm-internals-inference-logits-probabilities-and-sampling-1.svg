@@ -1,0 +1,73 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logits to Softmax Temperature, Top-K, and Top-P Nucleus Sampling Funnel"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">The Next-Token Sampling Pipeline: Context = "SELECT * FROM users WHERE id ="</text>
+
+      <!-- Stage 1: Raw Logits -->
+      <rect x="18" y="40" width="175" height="205" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="28" y="60" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">1. Raw Logits z ∈ ℝ^V</text>
+      <text x="28" y="76" fill="var(--muted)" font-family="monospace" font-size="9.5">Unnormalized LM Head scores</text>
+      <text x="28" y="102" fill="var(--ink)" font-family="monospace" font-size="10">" $1"    : +6.4</text>
+      <rect x="122" y="92" width="58" height="11" fill="var(--accent)"/>
+      <text x="28" y="124" fill="var(--ink)" font-family="monospace" font-size="10">" ?"     : +5.1</text>
+      <rect x="122" y="114" width="44" height="11" fill="var(--accent)"/>
+      <text x="28" y="146" fill="var(--ink)" font-family="monospace" font-size="10">" 42"    : +3.8</text>
+      <rect x="122" y="136" width="30" height="11" fill="var(--accent)"/>
+      <text x="28" y="168" fill="var(--muted)" font-family="monospace" font-size="10">" NULL"  : +1.2</text>
+      <rect x="122" y="158" width="12" height="11" fill="var(--muted)"/>
+      <text x="28" y="190" fill="var(--muted)" font-family="monospace" font-size="10">" banana": -4.7</text>
+      <text x="28" y="226" fill="var(--ink)" font-family="monospace" font-size="9.5">Grammar Mask (FSM):</text>
+      <text x="28" y="239" fill="var(--accent)" font-family="monospace" font-size="9.5">Invalid schema → -∞</text>
+
+      <line x1="193" y1="142" x2="216" y2="142" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-5)"/>
+
+      <!-- Stage 2: Temperature + Softmax -->
+      <rect x="220" y="40" width="185" height="205" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="230" y="60" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">2. Temp Scaling + Softmax</text>
+      <text x="230" y="76" fill="var(--muted)" font-family="monospace" font-size="9.5">P_i = exp(z_i/T) / Σ exp(z_j/T)</text>
+      <text x="230" y="102" fill="var(--ink)" font-family="monospace" font-size="10">" $1"    : 0.68</text>
+      <rect x="328" y="92" width="64" height="11" fill="var(--accent)"/>
+      <text x="230" y="124" fill="var(--ink)" font-family="monospace" font-size="10">" ?"     : 0.21</text>
+      <rect x="328" y="114" width="22" height="11" fill="var(--accent)"/>
+      <text x="230" y="146" fill="var(--ink)" font-family="monospace" font-size="10">" 42"    : 0.07</text>
+      <rect x="328" y="136" width="9" height="11" fill="var(--accent)"/>
+      <text x="230" y="168" fill="var(--muted)" font-family="monospace" font-size="10">" NULL"  : 0.03</text>
+      <rect x="328" y="158" width="4" height="11" fill="var(--muted)"/>
+      <text x="230" y="190" fill="var(--muted)" font-family="monospace" font-size="10">" banana": 0.0001</text>
+      <text x="230" y="222" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• T → 0: Argmax (100% "$1")</text>
+      <text x="230" y="238" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• T &gt; 1: Flattens tail noise</text>
+
+      <line x1="405" y1="142" x2="428" y2="142" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-5)"/>
+
+      <!-- Stage 3: Top-K vs Top-P Cutoff -->
+      <rect x="432" y="40" width="205" height="205" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="442" y="60" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">3. Top-P = 0.90 Nucleus Cutoff</text>
+      <text x="442" y="76" fill="var(--muted)" font-family="monospace" font-size="9.5">Cumulative Σ P_i ≥ 0.90</text>
+      <text x="442" y="102" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">1. " $1" (Σ = 0.68) ✓ KEEP</text>
+      <text x="442" y="124" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">2. " ?"  (Σ = 0.89) ✓ KEEP</text>
+      <text x="442" y="146" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">3. " 42" (Σ = 0.96) ✓ STOP</text>
+      <line x1="440" y1="156" x2="628" y2="156" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <text x="442" y="172" fill="var(--muted)" font-family="monospace" font-size="10">4. " NULL"   ✗ PRUNED (0)</text>
+      <text x="442" y="192" fill="var(--muted)" font-family="monospace" font-size="10">5. " banana" ✗ PRUNED (0)</text>
+      <text x="442" y="222" fill="var(--ink)" font-family="sans-serif" font-size="9.5">Dynamic candidate pool:</text>
+      <text x="442" y="238" fill="var(--ink)" font-family="sans-serif" font-size="9.5">Adapts width to model certainty!</text>
+
+      <line x1="637" y1="142" x2="660" y2="142" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-5)"/>
+
+      <!-- Stage 4: Renormalize & Sample -->
+      <rect x="664" y="40" width="138" height="205" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="674" y="60" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">4. Renorm &amp; Draw</text>
+      <text x="674" y="76" fill="var(--muted)" font-family="monospace" font-size="9.5">P'_i = P_i / 0.96</text>
+      <text x="674" y="104" fill="var(--ink)" font-family="monospace" font-size="10">" $1" : 70.8%</text>
+      <text x="674" y="126" fill="var(--ink)" font-family="monospace" font-size="10">" ?"  : 21.9%</text>
+      <text x="674" y="148" fill="var(--ink)" font-family="monospace" font-size="10">" 42" :  7.3%</text>
+      <rect x="674" y="175" width="118" height="54" rx="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="682" y="195" fill="var(--accent)" font-family="sans-serif" font-size="10.5" font-weight="700">Emit Token ID</text>
+      <text x="682" y="214" fill="var(--ink)" font-family="monospace" font-size="10">Append to KV →</text>
+
+      <text x="20" y="270" fill="var(--muted)" font-family="sans-serif" font-size="10.5">Production Tip: Constrained JSON decoding (Outlines / XGrammar) masks invalid logits to -∞ at Step 1 BEFORE Softmax, guaranteeing 100% valid syntax.</text>
+    </svg>

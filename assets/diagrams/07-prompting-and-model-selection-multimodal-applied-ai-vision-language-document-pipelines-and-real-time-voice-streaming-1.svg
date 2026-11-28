@@ -1,0 +1,76 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="VLM Document Patch Tokenization vs OCR and Real-Time Voice VAD Barge-In Pipeline"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-25" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      
+      <!-- Top Half: VLM Document Pipeline -->
+      <text x="20" y="25" fill="var(--ink)" font-family="sans-serif" font-size="12.5" font-weight="700">1. Vision-Language Document Pipeline: Why Native VLM Beats Naive OCR on Complex Tables &amp; Charts</text>
+      
+      <rect x="18" y="36" width="165" height="92" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="28" y="55" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">PDF Page (150–200 DPI)</text>
+      <text x="28" y="72" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• Multi-column tables</text>
+      <text x="28" y="86" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• Bar/line charts</text>
+      <text x="28" y="100" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• Signatures &amp; checkboxes</text>
+      <text x="28" y="116" fill="var(--accent)" font-family="monospace" font-size="9">1024×1024 Dynamic Tiles</text>
+
+      <line x1="183" y1="82" x2="210" y2="82" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-25)"/>
+
+      <rect x="214" y="36" width="195" height="92" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="224" y="55" fill="var(--accent)" font-family="sans-serif" font-size="10.5" font-weight="700">ViT Encoder + Pixel Shuffle</text>
+      <text x="224" y="72" fill="var(--ink)" font-family="monospace" font-size="9.5">14×14 Patches → 2×2 Merge</text>
+      <text x="224" y="88" fill="var(--ink)" font-family="sans-serif" font-size="9.5">MLP Projector maps visual</text>
+      <text x="224" y="101" fill="var(--ink)" font-family="sans-serif" font-size="9.5">patches → ℝ^d_model tokens</text>
+      <text x="224" y="117" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Cost: ~256–1,200 tokens/page</text>
+
+      <line x1="409" y1="82" x2="436" y2="82" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-25)"/>
+
+      <rect x="440" y="36" width="362" height="92" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="452" y="55" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">Hybrid Indexing &amp; Grounded Extraction</text>
+      <text x="452" y="72" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• Fast path: Digital text + layout-aware parser (Docling/Marker)</text>
+      <text x="452" y="88" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="600">• Visual path: Route dense tables/charts/scans to VLM w/ bbox</text>
+      <text x="452" y="104" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• Index both VLM Markdown summary + ColPali/page image</text>
+      <text x="452" y="118" fill="var(--muted)" font-family="monospace" font-size="9">Returns JSON + [ymin, xmin, ymax, xmax] coordinates</text>
+
+      <!-- Divider -->
+      <line x1="20" y1="142" x2="800" y2="142" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Bottom Half: Real-Time Voice Pipeline -->
+      <text x="20" y="164" fill="var(--ink)" font-family="sans-serif" font-size="12.5" font-weight="700">2. Real-Time Duplex Voice Architecture (&lt;500 ms Latency + Barge-In Interruption Handling)</text>
+
+      <rect x="18" y="176" width="145" height="94" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="28" y="195" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">1. Client WebRTC</text>
+      <text x="28" y="212" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• Opus 20ms frames</text>
+      <text x="28" y="226" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• Acoustic Echo</text>
+      <text x="28" y="239" fill="var(--muted)" font-family="sans-serif" font-size="9.5">  Cancellation (AEC)</text>
+      <text x="28" y="256" fill="var(--accent)" font-family="monospace" font-size="9">UDP Low-Jitter Media</text>
+
+      <line x1="163" y1="223" x2="188" y2="223" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-25)"/>
+
+      <rect x="192" y="176" width="180" height="94" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="202" y="195" fill="var(--accent)" font-family="sans-serif" font-size="10.5" font-weight="700">2. Silero VAD + Turn EOU</text>
+      <text x="202" y="212" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• Detects speech start in &lt;30ms</text>
+      <text x="202" y="227" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• End-of-Utterance (EOU)</text>
+      <text x="202" y="240" fill="var(--ink)" font-family="sans-serif" font-size="9.5">  semantic + silence detector</text>
+      <text x="202" y="257" fill="var(--accent)" font-family="monospace" font-size="9" font-weight="700">⚡ Emits BARGE_IN signal!</text>
+
+      <line x1="372" y1="223" x2="397" y2="223" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-25)"/>
+
+      <rect x="401" y="176" width="205" height="94" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="411" y="195" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">3. Streaming STT→LLM→TTS</text>
+      <text x="411" y="212" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Cascaded: Deepgram (~120ms) →</text>
+      <text x="411" y="226" fill="var(--muted)" font-family="sans-serif" font-size="9.5">LLM stream (~200ms) → Cartesia</text>
+      <text x="411" y="242" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="600">OR Native Audio-to-Audio</text>
+      <text x="411" y="256" fill="var(--ink)" font-family="monospace" font-size="9">(Gemini Live / Realtime API)</text>
+
+      <line x1="606" y1="223" x2="631" y2="223" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-25)"/>
+
+      <rect x="635" y="176" width="167" height="94" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="645" y="195" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">4. Barge-In Sync</text>
+      <text x="645" y="212" fill="var(--ink)" font-family="sans-serif" font-size="9.5">On user interruption:</text>
+      <text x="645" y="227" fill="var(--accent)" font-family="monospace" font-size="9" font-weight="700">1. Flush TTS audio buffer</text>
+      <text x="645" y="242" fill="var(--accent)" font-family="monospace" font-size="9" font-weight="700">2. Cancel LLM stream</text>
+      <text x="645" y="257" fill="var(--ink)" font-family="monospace" font-size="9">3. Truncate context @</text>
+    </svg>

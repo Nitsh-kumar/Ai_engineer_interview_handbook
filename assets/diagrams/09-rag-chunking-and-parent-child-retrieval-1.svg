@@ -1,0 +1,65 @@
+<svg role="img" viewBox="0 0 920 430" style="width:100%;max-width:920px;display:block;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;" xmlns="http://www.w3.org/2000/svg"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <title>Comparison of 5 Chunking Strategies: Fixed-Size, Recursive, Semantic, Parent-Child, and Contextual Retrieval</title>
+      <defs>
+        <marker id="p7-arr-3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <!-- Row 1: Fixed Size -->
+      <rect x="16" y="14" width="888" height="68" rx="6" fill="var(--code)" stroke="var(--line)"/>
+      <text x="28" y="36" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">1. Fixed-Size + Overlap</text>
+      <text x="28" y="54" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Hard token window (e.g. 512t, 64t overlap)</text>
+      <rect x="290" y="24" width="180" height="44" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="380" y="49" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">Chunk 1 [Tokens 1..512]</text>
+      <rect x="440" y="30" width="180" height="44" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-dasharray="4,2" stroke-width="1.5"/>
+      <text x="530" y="55" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">Chunk 2 [448..960]</text>
+      <text x="640" y="45" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">⚠️ Fast &amp; simple, but cuts sentences/tables</text>
+      <text x="640" y="62" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">mid-clause and duplicates overlap vectors.</text>
+
+      <!-- Row 2: Recursive -->
+      <rect x="16" y="92" width="888" height="68" rx="6" fill="var(--code)" stroke="var(--line)"/>
+      <text x="28" y="114" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">2. Recursive Structure-Aware</text>
+      <text x="28" y="132" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Splits by ["\n## ", "\n\n", "\n", ". "]</text>
+      <rect x="290" y="102" width="150" height="46" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="365" y="128" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">§4.1 Heading + Para</text>
+      <rect x="452" y="102" width="168" height="46" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="536" y="128" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">§4.2 Code Block Intact</text>
+      <text x="640" y="122" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600">✅ Best default baseline: respects markdown,</text>
+      <text x="640" y="139" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">paragraphs &amp; code fences with zero LLM cost.</text>
+
+      <!-- Row 3: Semantic -->
+      <rect x="16" y="170" width="888" height="68" rx="6" fill="var(--code)" stroke="var(--line)"/>
+      <text x="28" y="192" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">3. Semantic Embedding Shift</text>
+      <text x="28" y="210" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Cuts when cos_dist(sent_i, sent_i+1) &gt; τ</text>
+      <rect x="290" y="180" width="130" height="46" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="355" y="206" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">Topic A (S1..S4)</text>
+      <text x="455" y="207" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="800">⚡ Δcos &gt; τ</text>
+      <rect x="490" y="180" width="130" height="46" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="555" y="206" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">Topic B (S5..S9)</text>
+      <text x="640" y="200" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">⚠️ Good for unformatted transcripts, but</text>
+      <text x="640" y="217" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">adds embedding cost at ingest &amp; threshold drift.</text>
+
+      <!-- Row 4: Parent-Child -->
+      <rect x="16" y="248" width="888" height="82" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="28" y="272" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">4. Parent-Child (Small-to-Big)</text>
+      <text x="28" y="290" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Search 150t child → Fetch 800t parent</text>
+      <rect x="290" y="256" width="120" height="30" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="350" y="275" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Child C2 (150t)</text>
+      <path d="M410,271 L452,271" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#p7-arr-3)"/>
+      <rect x="458" y="256" width="162" height="64" rx="5" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="539" y="278" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">Parent Section (800t)</text>
+      <text x="539" y="295" text-anchor="middle" fill="var(--muted)" font-size="10">Includes C1 (Limit) + C2</text>
+      <text x="539" y="310" text-anchor="middle" fill="var(--muted)" font-size="10">+ C3 (Exception Clause)</text>
+      <text x="640" y="278" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600">✅ High search precision + complete context.</text>
+      <text x="640" y="296" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">Deduplicate parent_id on multi-child hits!</text>
+
+      <!-- Row 5: Contextual Retrieval -->
+      <rect x="16" y="340" width="888" height="76" rx="6" fill="var(--code)" stroke="var(--line)"/>
+      <text x="28" y="364" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">5. Contextual Retrieval Prefix</text>
+      <text x="28" y="382" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Prepend doc/section breadcrumb before embed</text>
+      <rect x="290" y="350" width="330" height="54" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="302" y="370" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">[Context: Manual v9 &gt; §6 TLS &gt; Limit=$50k]</text>
+      <text x="302" y="390" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">"Approval is required above this limit..."</text>
+      <text x="640" y="370" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="600">✅ Solves dangling pronouns ("it", "this limit")</text>
+      <text x="640" y="388" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11.5">in both BM25 and Dense Vector indexes.</text>
+    </svg>

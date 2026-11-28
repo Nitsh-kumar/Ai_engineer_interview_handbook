@@ -1,0 +1,44 @@
+<svg viewBox="0 0 860 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Text-to-SQL Safety and Validation Pipeline"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="212" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">PRODUCTION TEXT-TO-SQL 5-GATE SECURITY &amp; SELF-CORRECTION PIPELINE</text>
+
+      <rect x="16" y="48" width="148" height="100" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="90" y="72" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">1. Schema Linker</text>
+      <text x="90" y="90" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Top-K Table DDLs</text>
+      <text x="90" y="106" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Golden SQL Examples</text>
+      <text x="90" y="122" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Enum Value Samples</text>
+
+      <path d="M164 98 L190 98" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="192" y="48" width="156" height="100" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="270" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10" font-weight="800">2. AST Gate (sqlglot)</text>
+      <text x="270" y="90" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">Single SELECT only</text>
+      <text x="270" y="106" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">Allowlisted Tables</text>
+      <text x="270" y="122" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">Force LIMIT &lt;= 200</text>
+
+      <path d="M348 98 L374 98" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="376" y="48" width="156" height="100" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="454" y="72" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">3. EXPLAIN Dry-Run</text>
+      <text x="454" y="90" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Verify columns exist</text>
+      <text x="454" y="106" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Check planner cost</text>
+      <text x="454" y="122" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Max 2 Repair Retries</text>
+
+      <path d="M532 98 L558 98" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="560" y="48" width="152" height="100" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="636" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10" font-weight="800">4. Read-Only Replica</text>
+      <text x="636" y="90" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">RO Role + RLS Tenant</text>
+      <text x="636" y="106" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="8.5">timeout = 3000ms</text>
+      <text x="636" y="122" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">PII Column Masking</text>
+
+      <path d="M712 98 L738 98" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="740" y="48" width="102" height="100" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+      <text x="791" y="80" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">5. Answer +</text>
+      <text x="791" y="96" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">SQL Audit</text>
+      <text x="791" y="118" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Show query</text>
+
+      <rect x="16" y="162" width="826" height="40" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="30" y="186" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10"><strong>Why Regex SQL Filtering Fails:</strong> Regex checks like <code>not sql.startswith("DROP")</code> are trivially bypassed by CTEs, comments, or function calls (<code>SELECT pg_terminate_backend(...)</code>). Always validate the parsed SQL AST and enforce permissions at the database role + RLS layer.</text>
+    </svg>

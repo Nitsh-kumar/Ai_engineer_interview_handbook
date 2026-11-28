@@ -1,0 +1,76 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-Stage LLM Training Lifecycle: Pretraining, SFT, DPO/RLHF, and GRPO Verifiable RL"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">The Modern Post-Training &amp; Alignment Pipeline (Compute vs Data Quality Funnel)</text>
+
+      <!-- Stage 1: Pretraining -->
+      <rect x="16" y="42" width="182" height="225" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="26" y="62" fill="var(--ink)" font-family="sans-serif" font-size="11.5" font-weight="700">1. Pretraining (Base)</text>
+      <text x="26" y="80" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Scale: 2T–15T+ Tokens</text>
+      <text x="26" y="96" fill="var(--muted)" font-family="monospace" font-size="9.5">Compute: ~98% of FLOPs</text>
+      <line x1="26" y1="106" x2="188" y2="106" stroke="var(--line)" stroke-width="1"/>
+      <text x="26" y="124" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Data:</text>
+      <text x="26" y="139" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Deduplicated web, code,</text>
+      <text x="26" y="152" fill="var(--muted)" font-family="sans-serif" font-size="9.5">books, math, multilingual</text>
+      <text x="26" y="174" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Loss Objective:</text>
+      <text x="26" y="189" fill="var(--ink)" font-family="monospace" font-size="9.5">L = -Σ log P_θ(x_t | x_&lt;t)</text>
+      <text x="26" y="214" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Artifact:</text>
+      <text x="26" y="229" fill="var(--muted)" font-family="sans-serif" font-size="9.5">World knowledge engine,</text>
+      <text x="26" y="242" fill="var(--muted)" font-family="sans-serif" font-size="9.5">raw completion behavior</text>
+
+      <line x1="198" y1="154" x2="216" y2="154" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-8)"/>
+
+      <!-- Stage 2: SFT -->
+      <rect x="220" y="42" width="182" height="225" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="230" y="62" fill="var(--ink)" font-family="sans-serif" font-size="11.5" font-weight="700">2. Instruction SFT</text>
+      <text x="230" y="80" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Scale: 10k–1M Pairs</text>
+      <text x="230" y="96" fill="var(--muted)" font-family="monospace" font-size="9.5">Compute: &lt;1% of FLOPs</text>
+      <line x1="230" y1="106" x2="392" y2="106" stroke="var(--line)" stroke-width="1"/>
+      <text x="230" y="124" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Data:</text>
+      <text x="230" y="139" fill="var(--muted)" font-family="sans-serif" font-size="9.5">(Prompt, Ideal Answer)</text>
+      <text x="230" y="152" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Multi-turn &amp; Tool traces</text>
+      <text x="230" y="174" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Loss Objective:</text>
+      <text x="230" y="189" fill="var(--ink)" font-family="monospace" font-size="9.5">Cross-Entropy on Assistant</text>
+      <text x="230" y="202" fill="var(--muted)" font-family="monospace" font-size="9">tokens only (Prompt masked)</text>
+      <text x="230" y="224" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Artifact:</text>
+      <text x="230" y="239" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Follows chat templates</text>
+      <text x="230" y="252" fill="var(--muted)" font-family="sans-serif" font-size="9.5">&amp; structured JSON schemas</text>
+
+      <line x1="402" y1="154" x2="420" y2="154" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-8)"/>
+
+      <!-- Stage 3: Preference Alignment -->
+      <rect x="424" y="42" width="182" height="225" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="434" y="62" fill="var(--ink)" font-family="sans-serif" font-size="11.5" font-weight="700">3. Alignment (DPO/PPO)</text>
+      <text x="434" y="80" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">Scale: 50k–500k Prefs</text>
+      <text x="434" y="96" fill="var(--muted)" font-family="monospace" font-size="9.5">Pairwise (x, y_win, y_lose)</text>
+      <line x1="434" y1="106" x2="596" y2="106" stroke="var(--line)" stroke-width="1"/>
+      <text x="434" y="124" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">RLHF vs DPO:</text>
+      <text x="434" y="139" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• PPO: Reward Model +</text>
+      <text x="434" y="152" fill="var(--muted)" font-family="sans-serif" font-size="9.5">  online policy + KL penalty</text>
+      <text x="434" y="167" fill="var(--ink)" font-family="sans-serif" font-size="9.5">• DPO: Closed-form binary</text>
+      <text x="434" y="180" fill="var(--ink)" font-family="sans-serif" font-size="9.5">  cross-entropy on log-ratios</text>
+      <text x="434" y="204" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Artifact:</text>
+      <text x="434" y="219" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Safety refusals, tone,</text>
+      <text x="434" y="232" fill="var(--muted)" font-family="sans-serif" font-size="9.5">reduced hallucination</text>
+
+      <line x1="606" y1="154" x2="624" y2="154" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-8)"/>
+
+      <!-- Stage 4: Verifiable RL (GRPO) -->
+      <rect x="628" y="42" width="176" height="225" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="638" y="62" fill="var(--accent)" font-family="sans-serif" font-size="11.5" font-weight="700">4. RLVR / GRPO</text>
+      <text x="638" y="80" fill="var(--ink)" font-family="monospace" font-size="9.5" font-weight="700">Verifiable Rewards RL</text>
+      <text x="638" y="96" fill="var(--muted)" font-family="monospace" font-size="9.5">Group Relative Policy Opt</text>
+      <line x1="638" y1="106" x2="794" y2="106" stroke="var(--line)" stroke-width="1"/>
+      <text x="638" y="124" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Mechanism:</text>
+      <text x="638" y="139" fill="var(--muted)" font-family="sans-serif" font-size="9.5">Sample group {o_1..o_G},</text>
+      <text x="638" y="152" fill="var(--muted)" font-family="sans-serif" font-size="9.5">score via compiler/math</text>
+      <text x="638" y="165" fill="var(--muted)" font-family="sans-serif" font-size="9.5">verifier (no critic model!)</text>
+      <text x="638" y="185" fill="var(--ink)" font-family="monospace" font-size="9">A_i = (r_i - μ_r) / σ_r</text>
+      <text x="638" y="208" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="600">Artifact:</text>
+      <text x="638" y="223" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="600">Test-time CoT planning,</text>
+      <text x="638" y="236" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="600">self-verification &amp; backtrack</text>
+    </svg>

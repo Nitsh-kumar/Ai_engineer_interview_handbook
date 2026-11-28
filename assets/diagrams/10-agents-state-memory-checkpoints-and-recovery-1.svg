@@ -1,0 +1,42 @@
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Agent Checkpoint and Crash Reconciliation Flow"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="242" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="28" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">DURABLE CHECKPOINTING &amp; AMBIGUOUS CRASH RECONCILIATION</text>
+
+      <rect x="20" y="55" width="175" height="90" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="107" y="80" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Checkpoint N (Saved)</text>
+      <text x="107" y="98" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">step=2, plan_ok=True</text>
+      <text x="107" y="114" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">intent_key="tx-9941"</text>
+      <text x="107" y="130" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Status: IN_FLIGHT_TOOL</text>
+
+      <path d="M195 100 L240 100" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="242" y="55" width="175" height="90" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="2" stroke-dasharray="5,3"/>
+      <text x="329" y="80" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Worker Crash / Timeout</text>
+      <text x="329" y="100" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Tool call dispatched</text>
+      <text x="329" y="116" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Pod OOMKilled before</text>
+      <text x="329" y="132" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Checkpoint N+1 commit</text>
+
+      <path d="M417 100 L462 100" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="464" y="55" width="185" height="90" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="556" y="80" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">Recovery Reconciler</text>
+      <text x="556" y="100" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">Query Outbox / Downstream</text>
+      <text x="556" y="116" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">by idempotency_key</text>
+      <text x="556" y="132" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">"Did tx-9941 execute?"</text>
+
+      <path d="M649 82 L685 72 M649 118 L685 128" stroke="var(--accent)" stroke-width="1.8"/>
+
+      <rect x="687" y="46" width="153" height="46" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="763" y="66" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">Found → Hydrate Receipt</text>
+      <text x="763" y="81" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Advance to Checkpoint N+1</text>
+
+      <rect x="687" y="104" width="153" height="46" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="763" y="124" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">Not Found → Safe Retry</text>
+      <text x="763" y="139" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Re-send with same key</text>
+
+      <rect x="20" y="168" width="820" height="60" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="34" y="190" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Memory Hygiene Rule:</text>
+      <text x="172" y="190" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5">Never allow unverified model speculation into Long-Term Memory; require source provenance, confidence threshold, and tenant/user scoping.</text>
+      <text x="34" y="212" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">Two-Phase Write:</text>
+      <text x="150" y="212" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5">Record <code>PENDING_INTENT(idempotency_key)</code> in checkpoint BEFORE external side-effecting call; commit <code>COMPLETED(receipt)</code> after.</text>
+    </svg>

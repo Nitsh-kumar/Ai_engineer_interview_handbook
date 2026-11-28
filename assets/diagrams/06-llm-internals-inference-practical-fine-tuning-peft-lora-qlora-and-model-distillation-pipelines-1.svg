@@ -1,0 +1,68 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LoRA Bypass Matrix Architecture and Teacher-to-Student Knowledge Distillation Pipeline"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-23" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      
+      <!-- Left Side: LoRA / QLoRA Architecture -->
+      <text x="20" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">1. LoRA / QLoRA Bypass Architecture: h = W₀x + (α / r)·B(Ax)</text>
+      
+      <!-- Input x -->
+      <rect x="115" y="232" width="160" height="28" rx="4" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="150" y="250" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Input x ∈ ℝ^d (4096)</text>
+
+      <!-- Frozen Base W0 -->
+      <line x1="145" y1="232" x2="105" y2="195" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#p6-arr-23)"/>
+      <rect x="25" y="95" width="145" height="96" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="38" y="122" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">Frozen Base W₀</text>
+      <text x="38" y="140" fill="var(--muted)" font-family="monospace" font-size="10">4096 × 4096</text>
+      <text x="38" y="158" fill="var(--muted)" font-family="sans-serif" font-size="9.5">❄️ No Gradients / Adam</text>
+      <text x="38" y="175" fill="var(--accent)" font-family="monospace" font-size="9.5">(QLoRA: 4-bit NF4)</text>
+      <line x1="105" y1="95" x2="175" y2="62" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#p6-arr-23)"/>
+
+      <!-- Trainable LoRA A & B -->
+      <line x1="235" y1="232" x2="280" y2="205" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-23)"/>
+      <rect x="215" y="162" width="155" height="40" rx="5" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="226" y="180" fill="var(--accent)" font-family="sans-serif" font-size="10.5" font-weight="700">🔥 Matrix A (r × 4096: down-proj)</text>
+      <text x="226" y="194" fill="var(--muted)" font-family="monospace" font-size="9.5">Init: N(0, σ²) · r=16</text>
+
+      <line x1="292" y1="162" x2="292" y2="132" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-23)"/>
+      <text x="300" y="151" fill="var(--ink)" font-family="monospace" font-size="9.5" font-weight="700">Rank r=16 bottleneck</text>
+
+      <rect x="215" y="88" width="155" height="40" rx="5" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="226" y="106" fill="var(--accent)" font-family="sans-serif" font-size="10.5" font-weight="700">🔥 Matrix B (4096 × r: up-proj)</text>
+      <text x="226" y="120" fill="var(--muted)" font-family="monospace" font-size="9.5">Init: 0 (ΔW = 0 at start)</text>
+      <line x1="280" y1="88" x2="212" y2="62" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-23)"/>
+      <text x="262" y="76" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">× (α / r)</text>
+
+      <!-- Sum Node -->
+      <rect x="145" y="38" width="95" height="26" rx="13" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="162" y="55" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">h = W₀x + ΔWx</text>
+
+      <!-- Vertical Divider -->
+      <line x1="392" y1="20" x2="392" y2="272" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Right Side: Teacher -> Student Distillation Pipeline -->
+      <text x="408" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">2. Production Teacher → Student Distillation Pipeline</text>
+      
+      <rect x="408" y="42" width="390" height="58" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="420" y="61" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">Stage 1: Log Frontier Teacher Traces (GPT-4o / Claude / 405B)</text>
+      <text x="420" y="78" fill="var(--muted)" font-family="sans-serif" font-size="10">Run complex prompt + CoT on 10k real unlabeled production inputs.</text>
+      <text x="420" y="92" fill="var(--muted)" font-family="sans-serif" font-size="10">Cost: $15/1M tokens · Latency: 1,800 ms TTFT (too slow/costly at scale).</text>
+
+      <line x1="603" y1="100" x2="603" y2="118" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-23)"/>
+
+      <rect x="408" y="122" width="390" height="62" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="420" y="141" fill="var(--accent)" font-family="sans-serif" font-size="11" font-weight="700">Stage 2: Rejection Sampling + Verifier Curation Gate</text>
+      <text x="420" y="158" fill="var(--ink)" font-family="sans-serif" font-size="10">Filter via Pydantic schema validator, SQL/code execution, LLM-as-Judge,</text>
+      <text x="420" y="173" fill="var(--ink)" font-family="sans-serif" font-size="10">PII scrubber, and semantic deduplication → Keep 5,000 Gold SFT + DPO pairs.</text>
+
+      <line x1="603" y1="184" x2="603" y2="202" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-23)"/>
+
+      <rect x="408" y="206" width="390" height="62" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="420" y="225" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">Stage 3: Train 8B Student LoRA (r=16, α=32, All Linear Modules)</text>
+      <text x="420" y="242" fill="var(--accent)" font-family="sans-serif" font-size="10" font-weight="600">Result: 98% of Teacher task accuracy at 1/20th cost &amp; 180 ms latency!</text>
+      <text x="420" y="257" fill="var(--muted)" font-family="monospace" font-size="9.5">Multi-LoRA serving in vLLM: 1 base 8B in VRAM + 20 task adapters (~60MB each)</text>
+    </svg>

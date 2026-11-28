@@ -1,0 +1,55 @@
+<svg viewBox="0 0 880 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture E High-Volume LLM Gateway Blueprint"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="872" height="277" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">ARCHITECTURE E — HIGH-VOLUME LLM GATEWAY, TIER ROUTER &amp; CIRCUIT BREAKERS</text>
+
+      <!-- Admission -->
+      <rect x="18" y="48" width="180" height="126" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="108" y="72" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">1. Admission &amp; Shield</text>
+      <text x="30" y="92" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Fast Tokenizer Count</text>
+      <text x="30" y="108" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Reserve RPM + Est. TPM</text>
+      <text x="30" y="124" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Priority Class Tagging:</text>
+      <text x="38" y="140" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">P0 Interactive vs P2 Batch</text>
+      <text x="30" y="158" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Shed P2 first when &gt;85% cap</text>
+
+      <path d="M198 111 L232 111" stroke="var(--accent)" stroke-width="2"/>
+
+      <!-- Semantic Cache & Router -->
+      <rect x="234" y="48" width="195" height="126" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="331" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800">2. Tier &amp; Health Router</text>
+      <text x="246" y="92" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Prefix/Exact Cache Check</text>
+      <text x="246" y="108" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Task Tier Selection</text>
+      <text x="246" y="124" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Sliding-Window Error &amp;</text>
+      <text x="254" y="140" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">TTFT Circuit Breakers</text>
+      <text x="246" y="158" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">Pre-First-Token Retry Only!</text>
+
+      <path d="M429 82 L475 62 M429 111 L475 111 M429 140 L475 160" stroke="var(--accent)" stroke-width="1.8"/>
+
+      <!-- Upstream Endpoints -->
+      <rect x="477" y="40" width="195" height="44" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="574" y="59" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Primary: Azure OpenAI PTU</text>
+      <text x="574" y="74" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">East US · Reserved Throughput</text>
+
+      <rect x="477" y="92" width="195" height="44" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="574" y="111" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Spillover: Azure PAYG</text>
+      <text x="574" y="126" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">West US · On 429 / High TTFT</text>
+
+      <rect x="477" y="144" width="195" height="44" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="574" y="163" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Secondary Provider Pool</text>
+      <text x="574" y="178" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">Evaluated Prompt Adapter</text>
+
+      <path d="M672 111 L706 111" stroke="var(--accent)" stroke-width="2"/>
+
+      <!-- Reconcile & Stream -->
+      <rect x="708" y="48" width="152" height="126" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="784" y="72" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">3. Stream &amp; Settle</text>
+      <text x="718" y="92" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• SSE Heartbeats</text>
+      <text x="718" y="108" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">• Cancel Upstream on</text>
+      <text x="726" y="122" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9">Client Disconnect</text>
+      <text x="718" y="142" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">• Reconcile Actual</text>
+      <text x="726" y="156" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">TPM in Token Bucket</text>
+
+      <rect x="18" y="196" width="842" height="68" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="32" y="218" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10.5" font-weight="800">Mid-Stream vs. Pre-Token Failover Rule (High-Signal Interview Distinction):</text>
+      <text x="32" y="238" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">• <strong>Before First Token (`tokens_emitted == 0`):</strong> Safe to catch `429 / 503 / TTFT_Timeout` and transparently retry on the spillover endpoint.</text>
+      <text x="32" y="254" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">• <strong>After First Token (`tokens_emitted &gt; 0`):</strong> Do NOT silently switch models mid-sentence; emit a structured SSE `event: stream_interrupted` with `partial_response_id`.</text>
+    </svg>

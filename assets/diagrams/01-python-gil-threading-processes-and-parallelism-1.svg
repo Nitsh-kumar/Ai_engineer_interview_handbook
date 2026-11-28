@@ -1,0 +1,57 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Concurrency timeline comparison of GIL threading, multiprocessing, and asyncio event loop"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Row 1: Threading + GIL -->
+      <rect x="20" y="18" width="780" height="74" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5" rx="8" />
+      <text x="34" y="38" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">1. Threading (1 Process, Shared GIL) — Time-Sliced Python Bytecode, Parallel only during C/OS I/O</text>
+      <text x="34" y="60" fill="var(--muted)" font-family="monospace" font-size="11">Thread 1:</text>
+      <rect x="105" y="47" width="110" height="18" fill="var(--accent)" rx="3" />
+      <text x="115" y="60" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Py Bytecode</text>
+      <rect x="220" y="47" width="160" height="18" fill="var(--code)" stroke="var(--line)" rx="3" />
+      <text x="235" y="60" fill="var(--muted)" font-family="monospace" font-size="10">Wait GIL / Socket I/O</text>
+      <rect x="385" y="47" width="110" height="18" fill="var(--accent)" rx="3" />
+      <text x="395" y="60" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Py Bytecode</text>
+
+      <text x="34" y="82" fill="var(--muted)" font-family="monospace" font-size="11">Thread 2:</text>
+      <rect x="105" y="69" width="110" height="18" fill="var(--code)" stroke="var(--line)" rx="3" />
+      <text x="120" y="82" fill="var(--muted)" font-family="monospace" font-size="10">Blocked on GIL</text>
+      <rect x="220" y="69" width="160" height="18" fill="var(--accent)" rx="3" />
+      <text x="240" y="82" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Py Bytecode (5ms)</text>
+      <rect x="520" y="48" width="264" height="38" fill="var(--code)" stroke="var(--line)" rx="5" />
+      <text x="532" y="65" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">⚠️ GIL released on OS I/O &amp; NumPy/Torch</text>
+      <text x="532" y="80" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Pure Python CPU = 1 core max (+lock overhead)</text>
+
+      <!-- Row 2: Multiprocessing -->
+      <rect x="20" y="102" width="780" height="74" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="34" y="122" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">2. Multiprocessing (N Processes, N Independent GILs) — True Simultaneous Multi-Core CPU Execution</text>
+      <text x="34" y="144" fill="var(--muted)" font-family="monospace" font-size="11">Worker 1:</text>
+      <rect x="105" y="131" width="390" height="18" fill="var(--accent)" rx="3" />
+      <text x="180" y="144" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Core 1: Full-Speed CPU (PDF / Tokenize / AST)</text>
+
+      <text x="34" y="166" fill="var(--muted)" font-family="monospace" font-size="11">Worker 2:</text>
+      <rect x="105" y="153" width="390" height="18" fill="var(--accent)" rx="3" />
+      <text x="180" y="166" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Core 2: Full-Speed CPU (Simultaneous!)</text>
+
+      <rect x="520" y="132" width="264" height="38" fill="var(--code)" stroke="var(--line)" rx="5" />
+      <text x="532" y="149" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">✅ Bypasses GIL completely</text>
+      <text x="532" y="164" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Cost: Pickle IPC + Separate memory space</text>
+
+      <!-- Row 3: Asyncio Event Loop -->
+      <rect x="20" y="186" width="780" height="76" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="34" y="206" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">3. Asyncio (1 Thread, Cooperative `await` on OS `epoll`/`kqueue`) — 10,000+ Concurrent Network Streams</text>
+      <text x="34" y="232" fill="var(--muted)" font-family="monospace" font-size="11">Loop Thd:</text>
+      <rect x="105" y="216" width="52" height="24" fill="var(--accent)" rx="3" />
+      <text x="112" y="232" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Send1</text>
+      <rect x="162" y="216" width="52" height="24" fill="var(--accent)" rx="3" />
+      <text x="169" y="232" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Send2</text>
+      <rect x="219" y="216" width="52" height="24" fill="var(--accent)" rx="3" />
+      <text x="226" y="232" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Send3</text>
+      <rect x="276" y="216" width="130" height="24" fill="var(--code)" stroke="var(--line)" rx="3" />
+      <text x="286" y="232" fill="var(--muted)" font-family="monospace" font-size="10">OS epoll (1000s I/O)</text>
+      <rect x="411" y="216" width="84" height="24" fill="var(--accent)" rx="3" />
+      <text x="419" y="232" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Resume Rdy</text>
+
+      <rect x="520" y="214" width="264" height="38" fill="var(--code)" stroke="var(--line)" rx="5" />
+      <text x="532" y="231" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">✅ ~2 KB/Task vs ~8 MB OS Thread stack</text>
+      <text x="532" y="246" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">⚠️ Any sync CPU &gt;50ms freezes ALL requests!</text>
+    </svg>

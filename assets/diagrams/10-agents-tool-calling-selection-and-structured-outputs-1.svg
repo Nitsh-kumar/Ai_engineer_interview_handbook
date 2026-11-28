@@ -1,0 +1,37 @@
+<svg viewBox="0 0 860 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="3-Layer Tool Validation Pipeline"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="222" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="28" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">THE 3-LAYER TOOL INVOCATION DEFENSE PIPELINE</text>
+
+      <rect x="18" y="55" width="150" height="125" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="93" y="84" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">LLM Proposal</text>
+      <text x="93" y="106" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">tool: issue_refund</text>
+      <text x="93" y="122" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">args: {"order_id":..</text>
+      <text x="93" y="146" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9.5" font-weight="700">UNTRUSTED INPUT</text>
+
+      <path d="M168 117 L200 117" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="202" y="55" width="185" height="125" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="294" y="80" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">Gate 1: Syntactic Schema</text>
+      <text x="214" y="102" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Allowlisted tool name</text>
+      <text x="214" y="120" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Pydantic strict types</text>
+      <text x="214" y="138" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• extra='forbid' (no rogue keys)</text>
+      <text x="214" y="156" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Fail → Structured schema hint</text>
+
+      <path d="M387 117 L419 117" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="421" y="55" width="195" height="125" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="518" y="80" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">Gate 2: Domain Invariants</text>
+      <text x="433" y="102" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• 0 &lt; amount_cents &lt;= 50000</text>
+      <text x="433" y="120" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Order status == 'DELIVERED'</text>
+      <text x="433" y="138" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Date window &lt;= 30 days</text>
+      <text x="433" y="156" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Fail → Domain rule violation</text>
+
+      <path d="M616 117 L648 117" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="650" y="55" width="192" height="125" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="746" y="80" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">Gate 3: Server Context Auth</text>
+      <text x="662" y="102" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Inject tenant_id from JWT</text>
+      <text x="662" y="120" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Verify caller owns order_id</text>
+      <text x="662" y="138" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Check RBAC scope &amp; HITL</text>
+      <text x="662" y="156" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Pass → Execute Side Effect</text>
+    </svg>

@@ -1,0 +1,94 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Modern Transformer Block with Pre-RMSNorm, RoPE, Grouped-Query Attention, and SwiGLU FFN"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      
+      <!-- Left Side: Single Decoder Layer Residual Flow -->
+      <text x="20" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">1. Modern Pre-Norm Decoder Block (× N Layers)</text>
+      
+      <!-- Residual Highway Line -->
+      <line x1="55" y1="255" x2="55" y2="42" stroke="var(--accent)" stroke-width="2.5" marker-end="url(#p6-arr-3)"/>
+      <text x="22" y="270" fill="var(--ink)" font-family="monospace" font-size="10.5" font-weight="700">x_in ∈ ℝ^(B×L×d)</text>
+      <text x="22" y="38" fill="var(--accent)" font-family="monospace" font-size="10.5" font-weight="700">x_out (Residual Highway)</text>
+
+      <!-- Branch 1: Attention -->
+      <circle cx="55" cy="160" r="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="51" y="164" fill="var(--ink)" font-family="monospace" font-size="12" font-weight="700">+</text>
+      <line x1="55" y1="230" x2="105" y2="230" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="105" y="214" width="85" height="32" rx="5" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="115" y="234" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="600">RMSNorm</text>
+      <line x1="190" y1="230" x2="215" y2="230" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#p6-arr-3)"/>
+      <rect x="218" y="206" width="175" height="48" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="228" y="226" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">Causal GQA + RoPE</text>
+      <text x="228" y="243" fill="var(--muted)" font-family="monospace" font-size="9.5">Softmax(Q_θ K_θ^T / √d_k + M)V</text>
+      <path d="M 305 206 L 305 160 L 67 160" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#p6-arr-3)"/>
+
+      <!-- Branch 2: SwiGLU FFN -->
+      <circle cx="55" cy="68" r="10" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="51" y="72" fill="var(--ink)" font-family="monospace" font-size="12" font-weight="700">+</text>
+      <line x1="55" y1="130" x2="105" y2="130" stroke="var(--line)" stroke-width="1.5"/>
+      <rect x="105" y="114" width="85" height="32" rx="5" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="115" y="134" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="600">RMSNorm</text>
+      <line x1="190" y1="130" x2="215" y2="130" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#p6-arr-3)"/>
+      <rect x="218" y="106" width="175" height="48" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="228" y="126" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">SwiGLU MLP (FFN)</text>
+      <text x="228" y="143" fill="var(--muted)" font-family="monospace" font-size="9.5">W_down(SiLU(W_gate x) ⊙ W_up x)</text>
+      <path d="M 305 106 L 305 68 L 67 68" fill="none" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#p6-arr-3)"/>
+
+      <!-- Vertical Divider -->
+      <line x1="415" y1="20" x2="415" y2="270" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Right Side: MHA vs GQA KV Cache Comparison -->
+      <text x="432" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">2. MHA vs Grouped-Query Attention (GQA)</text>
+      
+      <!-- MHA Box -->
+      <rect x="432" y="40" width="368" height="96" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="444" y="58" fill="var(--muted)" font-family="sans-serif" font-size="11" font-weight="700">Standard Multi-Head Attention (MHA): 1 K/V Head per Q Head</text>
+      <!-- 8 Q heads and 8 KV heads -->
+      <text x="444" y="80" fill="var(--ink)" font-family="monospace" font-size="10">Q Heads (8):</text>
+      <g fill="var(--paper)" stroke="var(--ink)" stroke-width="1">
+        <rect x="525" y="68" width="26" height="16" rx="2"/><rect x="557" y="68" width="26" height="16" rx="2"/>
+        <rect x="589" y="68" width="26" height="16" rx="2"/><rect x="621" y="68" width="26" height="16" rx="2"/>
+        <rect x="653" y="68" width="26" height="16" rx="2"/><rect x="685" y="68" width="26" height="16" rx="2"/>
+        <rect x="717" y="68" width="26" height="16" rx="2"/><rect x="749" y="68" width="26" height="16" rx="2"/>
+      </g>
+      <text x="444" y="114" fill="var(--ink)" font-family="monospace" font-size="10">K/V Heads (8):</text>
+      <g fill="var(--paper)" stroke="var(--muted)" stroke-width="1">
+        <rect x="525" y="102" width="26" height="16" rx="2"/><rect x="557" y="102" width="26" height="16" rx="2"/>
+        <rect x="589" y="102" width="26" height="16" rx="2"/><rect x="621" y="102" width="26" height="16" rx="2"/>
+        <rect x="653" y="102" width="26" height="16" rx="2"/><rect x="685" y="102" width="26" height="16" rx="2"/>
+        <rect x="717" y="102" width="26" height="16" rx="2"/><rect x="749" y="102" width="26" height="16" rx="2"/>
+      </g>
+      <text x="444" y="130" fill="var(--muted)" font-family="sans-serif" font-size="10">Heavy KV Cache Bandwidth Bottleneck (100% KV footprint)</text>
+
+      <!-- GQA Box -->
+      <rect x="432" y="148" width="368" height="122" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="444" y="166" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">Grouped-Query Attention (GQA): Shared K/V Groups (4:1 Ratio)</text>
+      <text x="444" y="190" fill="var(--ink)" font-family="monospace" font-size="10">Q Heads (8):</text>
+      <g fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2">
+        <rect x="525" y="178" width="26" height="16" rx="2"/><rect x="557" y="178" width="26" height="16" rx="2"/>
+        <rect x="589" y="178" width="26" height="16" rx="2"/><rect x="621" y="178" width="26" height="16" rx="2"/>
+        <rect x="653" y="178" width="26" height="16" rx="2"/><rect x="685" y="178" width="26" height="16" rx="2"/>
+        <rect x="717" y="178" width="26" height="16" rx="2"/><rect x="749" y="178" width="26" height="16" rx="2"/>
+      </g>
+      <!-- Group lines -->
+      <line x1="538" y1="194" x2="585" y2="218" stroke="var(--accent)" stroke-width="1"/>
+      <line x1="570" y1="194" x2="585" y2="218" stroke="var(--accent)" stroke-width="1"/>
+      <line x1="602" y1="194" x2="585" y2="218" stroke="var(--accent)" stroke-width="1"/>
+      <line x1="634" y1="194" x2="585" y2="218" stroke="var(--accent)" stroke-width="1"/>
+
+      <line x1="666" y1="194" x2="713" y2="218" stroke="var(--accent)" stroke-width="1"/>
+      <line x1="698" y1="194" x2="713" y2="218" stroke="var(--accent)" stroke-width="1"/>
+      <line x1="730" y1="194" x2="713" y2="218" stroke="var(--accent)" stroke-width="1"/>
+      <line x1="762" y1="194" x2="713" y2="218" stroke="var(--accent)" stroke-width="1"/>
+
+      <text x="444" y="232" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">K/V Heads (2):</text>
+      <rect x="545" y="218" width="80" height="20" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="558" y="232" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">KV Group 1</text>
+      <rect x="673" y="218" width="80" height="20" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="686" y="232" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">KV Group 2</text>
+      <text x="444" y="258" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="600">Result: 4x smaller KV Cache + 4x faster HBM memory reads during decode!</text>
+    </svg>

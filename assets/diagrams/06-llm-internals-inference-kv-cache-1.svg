@@ -1,0 +1,46 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prefill vs Decode Hardware Bottlenecks and KV Cache Memory Growth Equation"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      
+      <!-- Top Half: Phase 1 vs Phase 2 -->
+      <rect x="18" y="18" width="382" height="145" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="30" y="38" fill="var(--accent)" font-family="sans-serif" font-size="12" font-weight="700">PHASE 1: PREFILL (Prompt Ingestion → TTFT)</text>
+      <text x="30" y="56" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="600">Workload: Parallel Matrix × Matrix (GEMM) across L tokens</text>
+      <rect x="30" y="66" width="150" height="52" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="38" y="84" fill="var(--ink)" font-family="monospace" font-size="10">Prompt Q, K, V</text>
+      <text x="38" y="100" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">[B, L_in, d_model]</text>
+      <text x="38" y="113" fill="var(--muted)" font-family="monospace" font-size="9">All tokens in parallel</text>
+      <line x1="180" y1="92" x2="210" y2="92" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-7)"/>
+      <rect x="214" y="66" width="172" height="52" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="222" y="84" fill="var(--ink)" font-family="sans-serif" font-size="10" font-weight="700">Bottleneck: GPU FLOPs</text>
+      <text x="222" y="100" fill="var(--muted)" font-family="monospace" font-size="9.5">High Arithmetic Intensity</text>
+      <text x="222" y="113" fill="var(--accent)" font-family="monospace" font-size="9.5">Writes initial K,V to HBM</text>
+      <text x="30" y="140" fill="var(--ink)" font-family="monospace" font-size="10">Metric: TTFT (Time To First Token) ∝ L_prompt</text>
+      <text x="30" y="155" fill="var(--muted)" font-family="sans-serif" font-size="10">Fix: Prefix Caching, Chunked Prefill, Tensor Parallelism</text>
+
+      <rect x="418" y="18" width="384" height="145" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="430" y="38" fill="var(--ink)" font-family="sans-serif" font-size="12" font-weight="700">PHASE 2: DECODE (Autoregressive Loop → TPOT/ITL)</text>
+      <text x="430" y="56" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="600">Workload: Sequential Vector × Matrix (GEMV) for 1 new token</text>
+      <rect x="430" y="66" width="145" height="52" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="438" y="84" fill="var(--ink)" font-family="monospace" font-size="10">New Token q_t</text>
+      <text x="438" y="100" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">[B, 1, d_model]</text>
+      <text x="438" y="113" fill="var(--muted)" font-family="monospace" font-size="9">Reads ALL past K,V [1..t]</text>
+      <line x1="575" y1="92" x2="605" y2="92" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-7)"/>
+      <rect x="609" y="66" width="180" height="52" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="617" y="84" fill="var(--accent)" font-family="sans-serif" font-size="10" font-weight="700">Bottleneck: HBM GB/s</text>
+      <text x="617" y="100" fill="var(--muted)" font-family="monospace" font-size="9.5">Memory-Bandwidth Bound</text>
+      <text x="617" y="113" fill="var(--ink)" font-family="monospace" font-size="9.5">Appends k_t, v_t to cache</text>
+      <text x="430" y="140" fill="var(--ink)" font-family="monospace" font-size="10">Metric: TPOT / ITL (Inter-Token Latency, ms/token)</text>
+      <text x="430" y="155" fill="var(--muted)" font-family="sans-serif" font-size="10">Fix: GQA, Quantization (FP8/INT4), Speculative Decoding</text>
+
+      <!-- Bottom Half: Exact KV Cache Formula -->
+      <rect x="18" y="176" width="784" height="96" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="30" y="198" fill="var(--ink)" font-family="sans-serif" font-size="12" font-weight="700">Exact KV Cache VRAM Sizing Formula (Memorize for System Design Interviews)</text>
+      <text x="30" y="222" fill="var(--accent)" font-family="monospace" font-size="12" font-weight="700">KV_Bytes = 2 (K &amp; V) × n_layers × n_kv_heads × d_head × seq_len × batch_size × bytes_per_elem</text>
+      <text x="30" y="244" fill="var(--ink)" font-family="monospace" font-size="10.5">• Llama-3-70B (GQA: 80 layers, 8 KV heads, 128 d_head, FP16=2B) @ 32k seq_len, B=1 → 2 × 80 × 8 × 128 × 32,768 × 2 = 10.74 GB!</text>
+      <text x="30" y="262" fill="var(--muted)" font-family="monospace" font-size="10.5">• Without GQA (MHA: 64 KV heads), that single 32k request would consume 85.9 GB of KV cache alone (exceeding an 80GB H100!).</text>
+    </svg>

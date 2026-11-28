@@ -1,0 +1,48 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eager list comprehension O(N) memory allocation versus lazy generator pipeline O(1) memory with suspended frame"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="arr-p1-6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Top Row: Eager Warehouse -->
+      <rect x="20" y="20" width="780" height="96" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5" rx="8" />
+      <text x="36" y="42" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">❌ Eager List Pipeline: Peak RAM = O(N) — Materializes All 10M Docs Before First Embedding</text>
+      <rect x="36" y="54" width="160" height="46" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="48" y="76" fill="var(--ink)" font-family="monospace" font-size="11">read_all() (12 GB)</text>
+      <text x="48" y="92" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">All rows in RAM</text>
+
+      <rect x="236" y="54" width="180" height="46" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="248" y="76" fill="var(--ink)" font-family="monospace" font-size="11">[chunk(d) for d in ..]</text>
+      <text x="248" y="92" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">+14 GB list allocated</text>
+
+      <rect x="456" y="54" width="324" height="46" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="470" y="76" fill="var(--accent)" font-family="monospace" font-size="12" font-weight="700">💥 Container OOMKilled (Exit 137)</text>
+      <text x="470" y="92" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">High latency to first token/chunk</text>
+
+      <path d="M 196 77 L 232 77" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-6)" />
+      <path d="M 416 77 L 452 77" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-6)" />
+
+      <!-- Bottom Row: Lazy Generator Conveyor -->
+      <rect x="20" y="132" width="780" height="128" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="36" y="156" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="700">✅ Lazy Generator Pipeline: Peak RAM = O(1) — Pull-Driven One Item at a Time via Suspended Frames</text>
+
+      <rect x="36" y="170" width="210" height="74" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="48" y="190" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">gen_lines (Paused Frame)</text>
+      <text x="48" y="208" fill="var(--ink)" font-family="monospace" font-size="10">f_lasti: offset 42 (yield)</text>
+      <text x="48" y="226" fill="var(--muted)" font-family="monospace" font-size="10">f_locals: {line: "doc_1"}</text>
+
+      <rect x="290" y="170" width="210" height="74" fill="var(--code)" stroke="var(--accent)" rx="6" />
+      <text x="302" y="190" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">gen_chunks (Paused Frame)</text>
+      <text x="302" y="208" fill="var(--ink)" font-family="monospace" font-size="10">yields 1 chunk (4 KB)</text>
+      <text x="302" y="226" fill="var(--muted)" font-family="monospace" font-size="10">itertools.batched(g, 64)</text>
+
+      <rect x="544" y="170" width="236" height="74" fill="var(--code)" stroke="var(--line)" rx="6" />
+      <text x="556" y="190" fill="var(--ink)" font-family="monospace" font-size="11" font-weight="700">Consumer Loop / Stream</text>
+      <text x="556" y="208" fill="var(--ink)" font-family="monospace" font-size="10">Calls next() to pull batch</text>
+      <text x="556" y="226" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="10">Previous batch GC'd immediately!</text>
+
+      <path d="M 246 205 L 286 205" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-6)" />
+      <path d="M 500 205 L 540 205" stroke="var(--accent)" stroke-width="2" fill="none" marker-end="url(#arr-p1-6)" />
+    </svg>

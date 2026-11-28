@@ -1,0 +1,33 @@
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Celery early ack message loss versus late ack and visibility timeout duplicate redelivery timeline"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="812" height="272" fill="var(--code)" stroke="var(--line)" rx="10" />
+
+      <!-- Row 1: Early Ack Data Loss -->
+      <rect x="18" y="18" width="784" height="74" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5" rx="8" />
+      <text x="32" y="38" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">1. Default `acks_late=False` (At-Most-Once): Immediate ACK on Pop -&gt; Silent Job Loss on OOM/SIGKILL</text>
+      <rect x="32" y="48" width="140" height="32" fill="var(--code)" stroke="var(--line)" rx="4" />
+      <text x="42" y="68" fill="var(--ink)" font-family="monospace" font-size="10">t=0s: Pop + ACK!</text>
+      <rect x="182" y="48" width="210" height="32" fill="var(--code)" stroke="var(--line)" rx="4" />
+      <text x="192" y="68" fill="var(--muted)" font-family="monospace" font-size="10">Broker deletes message forever</text>
+      <rect x="402" y="48" width="384" height="32" fill="var(--code)" stroke="var(--accent)" rx="4" />
+      <text x="414" y="68" fill="var(--accent)" font-family="monospace" font-size="11" font-weight="700">t=12s: Worker OOMKilled (Exit 137) -&gt; Job Lost Forever! 💥</text>
+
+      <!-- Row 2: Late Ack + Prefetch=1 -->
+      <rect x="18" y="102" width="784" height="74" fill="var(--paper)" stroke="var(--accent)" stroke-width="2" rx="8" />
+      <text x="32" y="122" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">2. Production `acks_late=True` + `prefetch_multiplier=1` (At-Least-Once): Safe Crash Redelivery</text>
+      <rect x="32" y="132" width="160" height="32" fill="var(--code)" stroke="var(--line)" rx="4" />
+      <text x="42" y="152" fill="var(--ink)" font-family="monospace" font-size="10">t=0s: Reserve 1 Task</text>
+      <rect x="202" y="132" width="230" height="32" fill="var(--code)" stroke="var(--line)" rx="4" />
+      <text x="212" y="152" fill="var(--ink)" font-family="monospace" font-size="10">t=12s: Crash OR t=25s: Success</text>
+      <rect x="442" y="132" width="344" height="32" fill="var(--accent)" rx="4" />
+      <text x="454" y="152" fill="var(--paper)" font-family="monospace" font-size="10" font-weight="700">Success -&gt; Send ACK | Crash -&gt; Broker Redelivers ✅</text>
+
+      <!-- Row 3: Visibility Timeout Trap -->
+      <rect x="18" y="186" width="784" height="76" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5" rx="8" />
+      <text x="32" y="206" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">3. ⚠️ The Redis/SQS `visibility_timeout` Trap: Task Runs Longer Than Broker Lease</text>
+      <rect x="32" y="216" width="250" height="34" fill="var(--code)" stroke="var(--line)" rx="4" />
+      <text x="42" y="237" fill="var(--ink)" font-family="monospace" font-size="10">Worker A running slow 45m task...</text>
+      <rect x="292" y="216" width="230" height="34" fill="var(--code)" stroke="var(--accent)" rx="4" />
+      <text x="302" y="237" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">t=30m: visibility_timeout expires!</text>
+      <rect x="532" y="216" width="254" height="34" fill="var(--code)" stroke="var(--accent)" rx="4" />
+      <text x="542" y="237" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">Worker B ALSO runs same task! (2x)</text>
+    </svg>

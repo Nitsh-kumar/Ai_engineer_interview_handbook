@@ -1,0 +1,51 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GPU VRAM Sizing Math Breakdown and Quantization Formats Comparison"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">1. Sizing Math: Llama-3-70B (80L, 8 KV Heads, 128d) @ Batch=32, SeqLen=8,192 (42.95B KV Elems)</text>
+
+      <!-- Bar 1: BF16 -->
+      <text x="20" y="56" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">BF16 / FP16 (2.0 B/elem)</text>
+      <rect x="175" y="40" width="310" height="24" rx="4" fill="var(--code)" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="255" y="56" fill="var(--ink)" font-family="monospace" font-size="10" font-weight="700">Weights: ~140 GB (131 GiB)</text>
+      <rect x="489" y="40" width="168" height="24" rx="4" fill="var(--code)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="497" y="56" fill="var(--accent)" font-family="monospace" font-size="9.5">KV (FP16): 85.9GB (80GiB)</text>
+      <rect x="661" y="40" width="22" height="24" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="688" y="56" fill="var(--muted)" font-family="monospace" font-size="9.5" font-weight="700">≈ 232 GB (4x H100-80G)</text>
+
+      <!-- Bar 2: FP8 -->
+      <text x="20" y="92" fill="var(--accent)" font-family="sans-serif" font-size="11" font-weight="700">FP8 Weights + FP8 KV</text>
+      <rect x="175" y="76" width="160" height="24" rx="4" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="190" y="92" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">Weights: ~70 GB (66 GiB)</text>
+      <rect x="339" y="76" width="132" height="24" rx="4" fill="var(--code)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="345" y="92" fill="var(--ink)" font-family="monospace" font-size="9.5">KV (FP8): 42.9GB (40GiB)</text>
+      <rect x="475" y="76" width="24" height="24" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="506" y="92" fill="var(--accent)" font-family="monospace" font-size="9.5" font-weight="700">≈ 118 GB (Fits 2x H100-80G!)</text>
+
+      <!-- Bar 3: INT4 AWQ -->
+      <text x="20" y="128" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">INT4 AWQ + FP8 KV</text>
+      <rect x="175" y="112" width="108" height="24" rx="4" fill="var(--code)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="184" y="128" fill="var(--ink)" font-family="monospace" font-size="10" font-weight="700">Weights: ~39 GB</text>
+      <rect x="287" y="112" width="132" height="24" rx="4" fill="var(--code)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="293" y="128" fill="var(--ink)" font-family="monospace" font-size="9.5">KV (FP8): 42.9GB (40GiB)</text>
+      <rect x="423" y="112" width="24" height="24" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="454" y="128" fill="var(--ink)" font-family="monospace" font-size="9.5" font-weight="700">≈ 86 GB (2x 80G @ B=32; 1x @ B=16)</text>
+
+      <!-- Divider -->
+      <line x1="20" y1="150" x2="800" y2="150" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Bottom Half: Why Naive INT4 Fails & How AWQ Protects Salient Channels -->
+      <text x="20" y="172" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">2. Why Naive Round-to-Nearest (RTN) Fails vs How AWQ (Activation-Aware Quantization) Works</text>
+
+      <rect x="20" y="182" width="375" height="92" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="32" y="202" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">The Outlier Activation Phenomenon (Dettmers et al.)</text>
+      <text x="32" y="220" fill="var(--muted)" font-family="sans-serif" font-size="10">• In LLMs ≥ 6B, ~0.1%–1% of hidden-dimension channels</text>
+      <text x="32" y="235" fill="var(--muted)" font-family="sans-serif" font-size="10">  exhibit activation magnitudes 20x–100x larger than others.</text>
+      <text x="32" y="252" fill="var(--ink)" font-family="sans-serif" font-size="10">• Quantizing weight columns corresponding to those outlier</text>
+      <text x="32" y="266" fill="var(--ink)" font-family="sans-serif" font-size="10">  activations destroys model perplexity (reasoning collapse).</text>
+
+      <rect x="415" y="182" width="385" height="92" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="427" y="202" fill="var(--accent)" font-family="sans-serif" font-size="11" font-weight="700">AWQ &amp; SmoothQuant Solution</text>
+      <text x="427" y="220" fill="var(--ink)" font-family="sans-serif" font-size="10">• AWQ (W4A16): Observes calibration activations X, scales up</text>
+      <text x="427" y="235" fill="var(--ink)" font-family="sans-serif" font-size="10">  the 1% salient weight channels by s &gt; 1 before INT4 grid</text>
+      <text x="427" y="250" fill="var(--ink)" font-family="sans-serif" font-size="10">  rounding: Q(W · diag(s)) · (diag(s)⁻¹ X) → hardware-friendly!</text>
+      <text x="427" y="266" fill="var(--accent)" font-family="monospace" font-size="10" font-weight="700">• FP8 (W8A8 on H100/B200): Native Tensor Core 2x TFLOPs!</text>
+    </svg>

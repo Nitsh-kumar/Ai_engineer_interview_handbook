@@ -1,0 +1,54 @@
+<svg role="img" viewBox="0 0 920 300" style="width:100%;max-width:920px;display:block;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;" xmlns="http://www.w3.org/2000/svg"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <title>Parallel Lexical BM25 and Dense Vector Search Merged via Reciprocal Rank Fusion (RRF)</title>
+      <defs>
+        <marker id="p7-arr-6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <!-- Query Box -->
+      <rect x="16" y="95" width="160" height="90" rx="8" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="96" y="122" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="800">Authorized Query</text>
+      <text x="96" y="144" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">"E104 cert rotation</text>
+      <text x="96" y="160" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">failed in v9"</text>
+      <text x="96" y="176" text-anchor="middle" fill="var(--muted)" font-size="10">+ tenant_id = $1</text>
+
+      <!-- Top Branch: BM25 -->
+      <rect x="215" y="18" width="265" height="112" rx="8" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="347" y="40" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="800">Sparse / Lexical Path (BM25 / GIN)</text>
+      <text x="228" y="62" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Rank 1: Chunk #42 (has "E104", score=14.2)</text>
+      <text x="228" y="82" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Rank 2: Chunk #19 (has "E104", score=11.8)</text>
+      <text x="228" y="102" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Rank 3: Chunk #88 (has "v9",   score=6.1)</text>
+      <text x="228" y="120" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">✓ Exact identifier match ("E104")</text>
+
+      <!-- Bottom Branch: Dense Vector -->
+      <rect x="215" y="152" width="265" height="112" rx="8" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="347" y="174" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="800">Dense Vector Path (HNSW Cosine)</text>
+      <text x="228" y="196" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Rank 1: Chunk #77 ("TLS renewal", cos=0.89)</text>
+      <text x="228" y="216" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Rank 2: Chunk #19 ("expired cert", cos=0.86)</text>
+      <text x="228" y="236" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Rank 4: Chunk #42 ("E104 table",   cos=0.81)</text>
+      <text x="228" y="254" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">✓ Semantic concept match ("expired cert")</text>
+
+      <!-- RRF Merger Box -->
+      <rect x="520" y="34" width="384" height="216" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="712" y="58" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">Reciprocal Rank Fusion (k = 60)</text>
+      <text x="712" y="78" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="11">RRF_Score(chunk) = 1/(60 + rank_bm25) + 1/(60 + rank_dense)</text>
+      <rect x="536" y="92" width="352" height="42" rx="5" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="546" y="110" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">#1 Winner: Chunk #19 (Rank 2 in Both!)</text>
+      <text x="546" y="126" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Score = 1/(60+2) + 1/(60+2) = 2/62 = 0.03226</text>
+
+      <rect x="536" y="142" width="352" height="42" rx="5" fill="var(--code)" stroke="var(--line)"/>
+      <text x="546" y="160" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="700">#2 Runner-up: Chunk #42 (Rank 1 BM25, Rank 4 Dense)</text>
+      <text x="546" y="176" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Score = 1/(60+1) + 1/(60+4) = 0.01639 + 0.01563 = 0.03202</text>
+
+      <rect x="536" y="192" width="352" height="42" rx="5" fill="var(--code)" stroke="var(--line)"/>
+      <text x="546" y="210" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="11">#3 Third: Chunk #77 (Rank — BM25, Rank 1 Dense)</text>
+      <text x="546" y="226" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="10.5">Score = 0        + 1/(60+1) = 0.01639</text>
+
+      <g stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#p7-arr-6)">
+        <path d="M176,120 L211,75"/>
+        <path d="M176,155 L211,205"/>
+        <path d="M480,75 L516,115"/>
+        <path d="M480,205 L516,165"/>
+      </g>
+      <text x="460" y="286" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="11">Consensus chunks that rank near the top of BOTH lexical and semantic retrievers automatically bubble to #1.</text>
+    </svg>

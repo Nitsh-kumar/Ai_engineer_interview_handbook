@@ -1,0 +1,61 @@
+<svg viewBox="0 0 820 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dual-Stage Parallel Input and Output Guardrail Sandwich Architecture"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <defs>
+        <marker id="p6-arr-26" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)" />
+        </marker>
+      </defs>
+      <rect x="4" y="4" width="812" height="282" rx="10" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--ink)" font-family="sans-serif" font-size="13" font-weight="700">Zero-Trust Guardrail Sandwich + Speculative Parallel Execution Pattern</text>
+
+      <!-- Stage 1: Input & Parallel Guardrails -->
+      <rect x="18" y="42" width="235" height="165" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="28" y="61" fill="var(--accent)" font-family="sans-serif" font-size="11" font-weight="700">1. Input Rail (Speculative Parallel)</text>
+      <rect x="28" y="70" width="215" height="36" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="36" y="85" fill="var(--ink)" font-family="sans-serif" font-size="9.5" font-weight="700">Deterministic Pre-Filter (~3 ms)</text>
+      <text x="36" y="99" fill="var(--muted)" font-family="monospace" font-size="9">Regex PII Mask (SSN/CC) + Token Cap</text>
+
+      <rect x="28" y="114" width="215" height="40" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="36" y="129" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="700">Async Guard Model (~35 ms)</text>
+      <text x="36" y="143" fill="var(--ink)" font-family="monospace" font-size="9">Prompt-Guard / Llama-Guard-3-1B</text>
+
+      <rect x="28" y="162" width="215" height="36" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="36" y="177" fill="var(--ink)" font-family="sans-serif" font-size="9.5" font-weight="700">Indirect Injection Sanitizer</text>
+      <text x="36" y="191" fill="var(--muted)" font-family="monospace" font-size="9">Untrusted RAG wrapped in &lt;doc&gt; tags</text>
+
+      <line x1="253" y1="124" x2="282" y2="124" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-26)"/>
+
+      <!-- Stage 2: Core LLM + Constrained Decoding -->
+      <rect x="286" y="42" width="225" height="165" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="296" y="61" fill="var(--ink)" font-family="sans-serif" font-size="11" font-weight="700">2. Sandboxed LLM Generation</text>
+      <text x="296" y="80" fill="var(--muted)" font-family="sans-serif" font-size="9.5">• Starts prefill in parallel with</text>
+      <text x="296" y="94" fill="var(--muted)" font-family="sans-serif" font-size="9.5">  Async Input Guard (low added TTFT)</text>
+      <text x="296" y="112" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="600">• Aborts stream before 1st byte if</text>
+      <text x="296" y="126" fill="var(--accent)" font-family="sans-serif" font-size="9.5" font-weight="600">  Input Guard flags violation</text>
+      <rect x="296" y="138" width="205" height="58" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="304" y="155" fill="var(--ink)" font-family="sans-serif" font-size="9.5" font-weight="700">Least-Privilege Context</text>
+      <text x="304" y="170" fill="var(--muted)" font-family="monospace" font-size="9">• Constrained JSON FSM schema</text>
+      <text x="304" y="184" fill="var(--muted)" font-family="monospace" font-size="9">• No raw DB creds in prompt!</text>
+
+      <line x1="511" y1="124" x2="540" y2="124" stroke="var(--accent)" stroke-width="2" marker-end="url(#p6-arr-26)"/>
+
+      <!-- Stage 3: Output & Tool Action Gate -->
+      <rect x="544" y="42" width="258" height="165" rx="6" fill="var(--code)" stroke="var(--accent)" stroke-width="1.8"/>
+      <text x="554" y="61" fill="var(--accent)" font-family="sans-serif" font-size="11" font-weight="700">3. Output &amp; Tool Authorization Gate</text>
+      <rect x="554" y="70" width="238" height="40" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.2"/>
+      <text x="562" y="86" fill="var(--ink)" font-family="sans-serif" font-size="9.5" font-weight="700">Deterministic Action Policy Engine</text>
+      <text x="562" y="100" fill="var(--accent)" font-family="monospace" font-size="9">Bind JWT user_id · SQL AST Read-Only</text>
+
+      <rect x="554" y="116" width="238" height="40" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="562" y="132" fill="var(--ink)" font-family="sans-serif" font-size="9.5" font-weight="700">Faithfulness / NLI Grounding Check</text>
+      <text x="562" y="146" fill="var(--muted)" font-family="monospace" font-size="9">Verify claims &amp; numbers vs RAG chunks</text>
+
+      <rect x="554" y="162" width="238" height="36" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1"/>
+      <text x="562" y="177" fill="var(--ink)" font-family="sans-serif" font-size="9.5" font-weight="700">PII Unmasking / Leak Scanner</text>
+      <text x="562" y="191" fill="var(--muted)" font-family="monospace" font-size="9">Block cross-tenant or system-prompt leak</text>
+
+      <!-- Bottom OWASP Top Risks Summary -->
+      <rect x="18" y="218" width="784" height="56" rx="6" fill="var(--code)" stroke="var(--line)" stroke-width="1.2"/>
+      <text x="30" y="238" fill="var(--ink)" font-family="sans-serif" font-size="10.5" font-weight="700">OWASP LLM Top 10 Production Controls:</text>
+      <text x="30" y="255" fill="var(--ink)" font-family="sans-serif" font-size="10">• LLM01 (Direct/Indirect Prompt Injection) → Isolate untrusted data + disable high-risk tools when reading external web/email content.</text>
+      <text x="30" y="269" fill="var(--accent)" font-family="sans-serif" font-size="10" font-weight="600">• LLM06 (Excessive Agency) → Enforce RBAC in code (not prompt!), read-only DB roles, and HITL confirmation on mutating actions.</text>
+    </svg>

@@ -1,0 +1,58 @@
+<svg role="img" viewBox="0 0 920 320" style="width:100%;max-width:920px;display:block;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;" xmlns="http://www.w3.org/2000/svg"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <title>Agentic RAG Architecture: Query Planner &amp; Router across Vector DB, SQL DB, and Live APIs with Sufficiency Loop</title>
+      <defs>
+        <marker id="p7-arr-15" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+          <path d="M0,0 L8,4 L0,8 Z" fill="var(--accent)"/>
+        </marker>
+      </defs>
+      <!-- User Query -->
+      <rect x="16" y="110" width="150" height="86" rx="8" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="91" y="136" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="12" font-weight="700">Compound Request</text>
+      <text x="91" y="156" text-anchor="middle" fill="var(--muted)" font-size="10">"Did Cluster-7 breach</text>
+      <text x="91" y="170" text-anchor="middle" fill="var(--muted)" font-size="10">our v9 SLA today, and</text>
+      <text x="91" y="184" text-anchor="middle" fill="var(--muted)" font-size="10">what is the remediation?"</text>
+
+      <!-- Router / Planner -->
+      <rect x="196" y="96" width="176" height="114" rx="8" fill="var(--code)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="284" y="122" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12.5" font-weight="800">Agentic Router / Planner</text>
+      <text x="284" y="142" text-anchor="middle" fill="var(--ink)" font-size="10.5">1. Classify intent</text>
+      <text x="284" y="158" text-anchor="middle" fill="var(--ink)" font-size="10.5">2. Decompose sub-tasks</text>
+      <text x="284" y="174" text-anchor="middle" fill="var(--ink)" font-size="10.5">3. Dispatch tools in ||</text>
+      <text x="284" y="194" text-anchor="middle" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="9.5">budget: max_steps=3, 4.0s</text>
+
+      <!-- 3 Specialized Tools -->
+      <rect x="414" y="20" width="215" height="74" rx="6" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="521" y="42" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">Tool 1: Hybrid Vector Search</text>
+      <text x="521" y="60" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10">search_manuals("v9 SLA &amp; fix")</text>
+      <text x="521" y="76" text-anchor="middle" fill="var(--muted)" font-size="10">Returns: SLA = 99.95%, Runbook §4</text>
+
+      <rect x="414" y="116" width="215" height="74" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="521" y="138" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">Tool 2: Parameterized SQL</text>
+      <text x="521" y="156" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10">get_uptime(cluster="Cluster-7")</text>
+      <text x="521" y="172" text-anchor="middle" fill="var(--muted)" font-size="10">Returns: Today uptime = 99.81%</text>
+
+      <rect x="414" y="212" width="215" height="74" rx="6" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="521" y="234" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800">Tool 3: Live Incident API</text>
+      <text x="521" y="252" text-anchor="middle" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10">get_active_alerts("Cluster-7")</text>
+      <text x="521" y="268" text-anchor="middle" fill="var(--muted)" font-size="10">Returns: Alert E104 TLS expired</text>
+
+      <!-- Evidence Sufficiency Check -->
+      <rect x="668" y="86" width="236" height="134" rx="8" fill="var(--code)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="786" y="112" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="12" font-weight="800">Evidence Sufficiency Gate</text>
+      <text x="786" y="134" text-anchor="middle" fill="var(--ink)" font-size="10.5">Missing E104 remediation steps?</text>
+      <text x="786" y="152" text-anchor="middle" fill="var(--muted)" font-size="10">→ Step 2: search_manuals("E104")</text>
+      <text x="786" y="176" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">✓ All Sub-Goals Grounded!</text>
+      <text x="786" y="196" text-anchor="middle" fill="var(--ink)" font-size="10.5">Synthesize Cited Final Response</text>
+
+      <g stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#p7-arr-15)">
+        <path d="M166,153 L192,153"/>
+        <path d="M372,126 L410,57"/>
+        <path d="M372,153 L410,153"/>
+        <path d="M372,180 L410,249"/>
+        <path d="M629,57 L664,125"/>
+        <path d="M629,153 L664,153"/>
+        <path d="M629,249 L664,180"/>
+        <path d="M786,220 L786,302 L284,302 L284,214" stroke-dasharray="5,4"/>
+      </g>
+      <text x="535" y="297" text-anchor="middle" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">Iterative Multi-Hop Retrieval Loop (if missing hop discovered, max_steps &lt;= 3)</text>
+    </svg>

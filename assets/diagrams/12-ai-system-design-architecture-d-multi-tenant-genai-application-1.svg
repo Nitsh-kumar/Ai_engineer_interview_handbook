@@ -1,0 +1,50 @@
+<svg viewBox="0 0 880 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture D Multi-Tenant GenAI Platform Blueprint"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="872" height="277" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">ARCHITECTURE D — MULTI-TENANT GENAI ISOLATION &amp; FAIR SCHEDULING BLUEPRINT</text>
+
+      <!-- Gate 1: Tenant Ingress -->
+      <rect x="18" y="48" width="195" height="145" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="115" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">1. Tenant Context Ingress</text>
+      <text x="30" y="94" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Extract <code>tenant_id</code> from JWT</text>
+      <text x="30" y="112" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Bind to Python <code>ContextVar</code></text>
+      <text x="30" y="130" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Per-Tenant Token Bucket:</text>
+      <text x="38" y="146" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">(RPM + Est. Input/Output TPM)</text>
+      <text x="30" y="166" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Monthly Spend Cap Breaker</text>
+
+      <path d="M213 120 L243 120" stroke="var(--accent)" stroke-width="2"/>
+
+      <!-- Gate 2: Fair Scheduler & Cache -->
+      <rect x="245" y="48" width="195" height="145" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="342" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">2. Cache &amp; Fair Scheduler</text>
+      <text x="257" y="94" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Redis Prefix Mandatory:</text>
+      <text x="265" y="110" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9" font-weight="700"><code>tenant:{tid}:cache:{hash}</code></text>
+      <text x="257" y="130" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Separate Interactive vs</text>
+      <text x="265" y="146" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">Batch Ingestion TPM Pools</text>
+      <text x="257" y="166" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Weighted Fair Queue (DRR)</text>
+
+      <path d="M440 120 L470 120" stroke="var(--accent)" stroke-width="2"/>
+
+      <!-- Gate 3: Storage & Vector Isolation -->
+      <rect x="472" y="48" width="205" height="145" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="574" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">3. Storage Isolation Tiers</text>
+      <text x="484" y="94" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Postgres Row-Level Security:</text>
+      <text x="492" y="110" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700"><code>SET LOCAL app.tenant_id = ...</code></text>
+      <text x="484" y="130" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Vector DB: Namespace/Partition</text>
+      <text x="492" y="146" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">per tenant (Shared) OR Dedicated</text>
+      <text x="492" y="162" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">Index + BYOK KMS (Enterprise)</text>
+
+      <path d="M677 120 L707 120" stroke="var(--accent)" stroke-width="2"/>
+
+      <!-- Gate 4: FinOps Attribution -->
+      <rect x="709" y="48" width="150" height="145" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="784" y="72" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">4. FinOps Ledger</text>
+      <text x="720" y="96" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">• Log prompt_tokens,</text>
+      <text x="728" y="112" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">completion_tokens,</text>
+      <text x="728" y="128" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">embed_tokens, rerank</text>
+      <text x="720" y="150" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">• Per-Tenant Margin</text>
+      <text x="728" y="166" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="8.5">&amp; Tier Downgrade</text>
+
+      <rect x="18" y="210" width="841" height="54" rx="6" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="32" y="232" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10"><strong>Defense-in-Depth Rule:</strong> Never rely on application <code>WHERE tenant_id = ...</code> clauses alone; enforce Postgres RLS on every connection checkout AND require a non-empty <code>tenant_id</code> namespace in the Vector DB client wrapper.</text>
+      <text x="32" y="252" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10"><strong>Hybrid Isolation Model:</strong> Pool SMB tenants in shared infrastructure with namespace partitioning; isolate Enterprise Regulated tenants in dedicated indexes/keys.</text>
+    </svg>

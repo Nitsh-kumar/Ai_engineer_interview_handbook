@@ -1,0 +1,42 @@
+<svg viewBox="0 0 860 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bounded Agent Reasoning Loop and Guardrails"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="277" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="28" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">PRODUCTION AGENT CONTROL LOOP WITH 4 CIRCUIT BREAKERS</text>
+
+      <rect x="20" y="95" width="125" height="75" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="82" y="122" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">1. Goal &amp; State</text>
+      <text x="82" y="140" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Structured Scratchpad</text>
+      <text x="82" y="156" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">+ Done Criteria</text>
+
+      <path d="M145 132 L185 132" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="187" y="65" width="168" height="135" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="271" y="88" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">2. Budget Gatekeeper</text>
+      <text x="200" y="110" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">✓ step &lt; max_steps (e.g. 6)</text>
+      <text x="200" y="128" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">✓ tokens &lt; max_tokens</text>
+      <text x="200" y="146" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">✓ elapsed &lt; deadline_sec</text>
+      <text x="200" y="164" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10">✓ call_hash not in seen</text>
+      <text x="200" y="185" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Trip → Graceful Partial Exit</text>
+
+      <path d="M355 132 L395 132" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="397" y="95" width="135" height="75" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="464" y="122" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">3. Reason / Propose</text>
+      <text x="464" y="140" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Emit ToolCall(s) OR</text>
+      <text x="464" y="156" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">FinalAnswer + Citations</text>
+
+      <path d="M532 132 L572 132" stroke="var(--accent)" stroke-width="2"/>
+
+      <rect x="574" y="95" width="135" height="75" rx="8" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="641" y="122" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="11" font-weight="700">4. Validate &amp; Run</text>
+      <text x="641" y="140" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Pydantic + Policy Check</text>
+      <text x="641" y="156" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9.5">Truncate Observation</text>
+
+      <path d="M641 170 L641 235 L271 235 L271 200" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="5,4" fill="none"/>
+      <text x="456" y="227" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Append Structured Observation → Next Iteration</text>
+
+      <path d="M464 95 L464 55 L730 55 L730 95" stroke="var(--accent)" stroke-width="1.8" fill="none"/>
+      <rect x="725" y="95" width="115" height="75" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="2"/>
+      <text x="782" y="124" text-anchor="middle" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="11" font-weight="800">5. Verified Stop</text>
+      <text x="782" y="142" text-anchor="middle" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="9.5">Schema + Evidence</text>
+      <text x="782" y="157" text-anchor="middle" fill="var(--muted)" font-family="system-ui,sans-serif" font-size="9">Post-Check Passed</text>
+    </svg>

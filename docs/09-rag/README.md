@@ -1,0 +1,26 @@
+# Part 7 — RAG (With RAG 101 Visual Cheat Sheet)
+
+## About this part
+
+RAG means retrieving external evidence and giving it to a model when answering. It is an application pipeline, not a model that automatically knows your database. This chapter uses one running example: an enterprise assistant answering questions from versioned technical manuals. The examples are hypothetical; they do not describe work you personally implemented.
+
+The requested **RAG 101 Cheat Sheet by Anushka Bajpai** was located and its accessible text reviewed. It informed the topic checklist, not copied explanations. Its absolute recommendations need qualification: indexing is recurring, caching is workload dependent, small static data does not automatically justify fine-tuning, and a fixed retrieve-50/keep-5 recipe is not universal. Fine-tuning changes model behavior and can teach patterns; it is not a replacement for a permission-aware source of current facts. The chapters below are an independent engineering synthesis with primary sources for implementation details.
+
+## Topics
+
+- [Architecture and data contracts](01-architecture-and-data-contracts.md) — Treat ingestion, index visibility, retrieval and generation as separate contracts. Record enough provenance to reproduce an answer. 🧩 Understand it
+- [Ingestion, parsing and cleaning](02-ingestion-parsing-and-cleaning.md) — Inspect the evidence before tuning retrieval. Keep originals, extraction lineage and resumable processing states. 🧩 Understand it
+- [Chunking and parent-child retrieval](03-chunking-and-parent-child-retrieval.md) — Choose chunks around answerable units. Evaluate boundary errors and deduplicate overlapping evidence. 🧩 Understand it
+- [Embeddings, similarity and vector storage](04-embeddings-similarity-and-vector-storage.md) — Version the embedding space. Compare approximate retrieval with an exact baseline before blaming model quality. 🧩 Understand it
+- [Metadata, authorization and freshness](05-metadata-authorization-and-freshness.md) — Authorization is a pipeline invariant. Carry it through every expansion, cache and output path. 🧩 Understand it
+- [Dense, sparse, BM25 and hybrid search](06-dense-sparse-bm25-and-hybrid-search.md) — Use complementary retrieval signals and evaluate by question category. Fuse ranks or calibrated scores, not arbitrary raw values. 🧩 Understand it
+- [Reranking and query transformations](07-reranking-and-query-transformations.md) — Match the intervention to the failing stage. More model calls do not automatically produce better retrieval. 🧩 Understand it
+- [Context, prompts, citations and hallucination](08-context-prompts-citations-and-hallucination.md) — Inspect the exact model context. Validate claims and citations, not just whether the answer sounds plausible. 🧩 Understand it
+- [Evaluation with calculations](09-evaluation-with-calculations.md) — Measure the layer you changed and the end result. Preserve difficult slices and critical failures instead of collapsing everything into one score. 🧩 Understand it
+- [Debugging, latency, cost and monitoring](10-debugging-latency-cost-and-monitoring.md) — Find the first stage where evidence becomes wrong or disappears. Optimize cost and latency with quality regression checks and permission-aware caches. 🧩 Understand it
+- [RAG Fusion & HyDE (Hypothetical Document Embeddings) deep dive](11-rag-fusion-and-hyde-hypothetical-document-embeddings-deep-dive.md) — Use RAG Fusion for multi-facet coverage and HyDE only when bridging question-to-document style gaps in well-known domains; always anchor to the original query and discard hypothetical probes before generation. 🧩 Understand it
+- [Self-RAG & Corrective RAG (CRAG) — self-reflective & fallback loops](12-self-rag-and-corrective-rag-crag-self-reflective-and-fallback-loops.md) — Never feed known-bad retrieval results into generation; grade candidate quality first, strip distractors, and cap corrective retries to a single bounded pass. 🧩 Understand it
+- [GraphRAG — knowledge graphs + vector hybrid for multi-hop reasoning](13-graphrag-knowledge-graphs-plus-vector-hybrid-for-multi-hop-reasoning.md) — Use GraphRAG for multi-hop relational reasoning, bound degree fan-out during traversal, and attach mandatory ACL + chunk provenance to every edge. 🧩 Understand it
+- [Multimodal RAG — indexing charts, tables, diagrams & visual documents](14-multimodal-rag-indexing-charts-tables-diagrams-and-visual-documents.md) — Index rich textual/structural summaries of visual elements for hybrid search, but always expand back to the original image crop for final VLM answer synthesis. 🧩 Understand it
+- [Agentic RAG — when RAG grows a brain (dynamic routing & multi-hop tools)](15-agentic-rag-when-rag-grows-a-brain-dynamic-routing-and-multi-hop-tools.md) — Reserve Agentic RAG for multi-source and multi-hop queries; enforce server-side auth injection, deduplicate tool calls, and cap iterations strictly. 🧩 Understand it
+- [Conversational memory, semantic caching & the complete RAG 101 architecture matrix](16-conversational-memory-semantic-caching-and-the-complete-rag-101-architecture-matrix.md) — Start with clean parsing, breadcrumb chunking, ACL-enforced Hybrid RRF, and golden-set evaluation; add reranking, CRAG, GraphRAG, Multimodal, or Agentic loops only where measured failure slices demand them. 🧩 Understand it

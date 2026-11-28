@@ -1,0 +1,28 @@
+<svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OpenTelemetry GenAI Trace Tree"><style>:root{--paper:#fff;--ink:#000;--muted:#333;--line:#b8b8b8;--accent:#000;--code:#f2f2f2}</style>
+      <rect x="4" y="4" width="852" height="242" rx="10" fill="var(--code)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="20" y="26" fill="var(--accent)" font-family="system-ui,sans-serif" font-size="13" font-weight="800">OPENTELEMETRY (OTEL) GENAI DISTRIBUTED TRACE WATERFALL (trace_id: 7f9a...2c10)</text>
+
+      <!-- Root Span -->
+      <rect x="20" y="42" width="820" height="28" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="32" y="60" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="10.5" font-weight="700">POST /v1/chat/rag [2,410ms] · tenant_id=acme · prompt_ver=v4.2 · index_ver=2026_04</text>
+
+      <!-- Child 1: Auth + Guardrail -->
+      <rect x="45" y="78" width="190" height="24" rx="4" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/>
+      <text x="55" y="94" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="9.5">├─ guardrail.input [28ms]</text>
+
+      <!-- Child 2: Hybrid Retrieval -->
+      <rect x="110" y="108" width="290" height="24" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="120" y="124" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="9.5">├─ retrieval.hybrid [115ms] · hits=40 · acl=ok</text>
+
+      <!-- Child 3: Rerank -->
+      <rect x="240" y="138" width="275" height="24" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="1.5"/>
+      <text x="250" y="154" fill="var(--ink)" font-family="ui-monospace,Consolas,monospace" font-size="9.5">├─ rerank.cross_encoder [142ms] · top_score=0.89</text>
+
+      <!-- Child 4: LLM GenAI Span -->
+      <rect x="380" y="168" width="460" height="32" rx="4" fill="var(--paper)" stroke="var(--accent)" stroke-width="2"/>
+      <text x="392" y="183" fill="var(--accent)" font-family="ui-monospace,Consolas,monospace" font-size="9.5" font-weight="700">└─ gen_ai.chat [2,110ms | TTFT=480ms | TPOT=8.2ms]</text>
+      <text x="392" y="195" fill="var(--muted)" font-family="ui-monospace,Consolas,monospace" font-size="8.5">gen_ai.request.model=gpt-4o · input_tok=2840 · output_tok=198 · finish=stop</text>
+
+      <rect x="20" y="208" width="820" height="28" rx="4" fill="var(--paper)" stroke="var(--line)"/>
+      <text x="32" y="226" fill="var(--ink)" font-family="system-ui,sans-serif" font-size="10"><strong>Privacy &amp; PII Rule:</strong> Log token counts, latency, model IDs, and chunk IDs on all spans by default; gate raw prompt/completion text behind scrubbed, access-controlled sampling.</text>
+    </svg>
